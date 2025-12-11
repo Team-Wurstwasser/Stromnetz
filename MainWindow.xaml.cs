@@ -13,9 +13,9 @@ namespace Stromnetz
 
         private async Task SimulationsLoop()
         {
-            while (simulationsStatus.SimulationOver)
+            while (!simulationsStatus.SimulationOver)
             {
-
+                await Task.Delay(100);
             }
         }
 

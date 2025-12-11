@@ -5,7 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Stromnetz"
         mc:Ignorable="d"
-        Title="Stromnetz" Height="450" Width="800">
+        Title="Stromnetz" 
+        Height="450" Width="800"
+        MinHeight="450" MinWidth="800">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="4*"/>
