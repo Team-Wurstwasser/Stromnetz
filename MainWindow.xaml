@@ -12,7 +12,7 @@
             <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
 
-        <Canvas x:Name="Landschaftsfeld" Grid.Row="0" Background="#50C878"/>
+        <Canvas x:Name="Landschaftsfeld" Grid.Row="0" Background="#50C878" Loaded="Landschaftsfeld_Loaded"/>
         <Canvas x:Name="Graphfeld" Grid.Row="1" Background="Black" MinHeight="100">
             <Path x:Name="LinieGraph" Stroke="Blue" StrokeThickness="3"/>
         </Canvas>
