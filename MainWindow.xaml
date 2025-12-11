@@ -7,6 +7,12 @@
         mc:Ignorable="d"
         Title="Stromnetz" Height="450" Width="800">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="4*"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
 
+        <Canvas x:Name="Landschaftsfeld" Grid.Row="0" Background="#50C878"/>
+        <Canvas x:Name="Graphfeld" Grid.Row="1" MinHeight="100" Background="#8A9A5B"/>
     </Grid>
 </Window>
