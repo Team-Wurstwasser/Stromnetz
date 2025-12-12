@@ -6,7 +6,7 @@
 
         public bool SimulationOver { get; private set; }
 
-        public List<double> GraphDaten { get;} = [0];
+        public List<double> GraphDaten { get;} = [];
 
         public void SetGraphDaten(double wert)
         {

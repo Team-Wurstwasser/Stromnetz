@@ -11,6 +11,11 @@ namespace Stromnetz
         {
             InitializeComponent();
             Graphfeld.SizeChanged += Graphfeld_GrößeGeändert;
+            simulationsStatus.SetGraphDaten(100);
+            simulationsStatus.SetGraphDaten(80);
+            simulationsStatus.SetGraphDaten(70);
+            simulationsStatus.SetGraphDaten(60);
+            simulationsStatus.SetGraphDaten(50);
         }
 
         private async Task SimulationsLoop()
@@ -33,6 +38,8 @@ namespace Stromnetz
 
             const double MAX_WERT = Simulationsstatus.MAX_WERT;
 
+            double startY= margin + nutzbareHöhe;
+
             if (simulationsStatus.GraphDaten.Count < 2)
             {
                 LinieGraph.Data = null;
@@ -40,16 +47,15 @@ namespace Stromnetz
             }
 
             PathGeometry graphLinie = new();
-            PathFigure figurLinie = new();
-
-            double startY= margin + nutzbareHöhe * (1 - simulationsStatus.GraphDaten[0] / MAX_WERT);
-
-            figurLinie.StartPoint = new Point(0, startY);
+            PathFigure figurLinie = new()
+            {
+                StartPoint = new Point(0, startY)
+            };
 
             for (int i = 1; i < simulationsStatus.GraphDaten.Count; i++)
             {
-                double x = i * schrittweite;
-                double y = margin + nutzbareHöhe * (1 - simulationsStatus.GraphDaten[i] / MAX_WERT);
+                double x = i + 1 * schrittweite;
+                double y = nutzbareHöhe * (1 - simulationsStatus.GraphDaten[i] / MAX_WERT);
 
                 LineSegment segment = new(new Point(x, y), isStroked: true);
                 figurLinie.Segments.Add(segment);
