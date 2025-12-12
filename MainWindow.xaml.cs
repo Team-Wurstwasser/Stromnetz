@@ -24,10 +24,10 @@ namespace Stromnetz
 
         private void ZeichneGraph()
         {
-            int Margin = 15;
+            int margin = 15;
+            int schrittweite = 10;
 
-            double maxHöhe = Graphfeld.ActualHeight;
-            double nutzbareHöhe = maxHöhe - 2 * Margin;
+            double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
 
             const double MAX_WERT = Simulationsstatus.MAX_WERT;
 
@@ -40,14 +40,14 @@ namespace Stromnetz
             PathGeometry graphLinie = new();
             PathFigure figurLinie = new();
 
-            double startY= Margin + nutzbareHöhe * (1 - simulationsStatus.GraphDaten[0] / MAX_WERT);
+            double startY= margin + nutzbareHöhe * (1 - simulationsStatus.GraphDaten[0] / MAX_WERT);
 
             figurLinie.StartPoint = new Point(0, startY);
 
             for (int i = 1; i < simulationsStatus.GraphDaten.Count; i++)
             {
-                double x = i * 10;
-                double y = Margin + nutzbareHöhe * (1 - simulationsStatus.GraphDaten[i] / MAX_WERT);
+                double x = i * schrittweite;
+                double y = margin + nutzbareHöhe * (1 - simulationsStatus.GraphDaten[i] / MAX_WERT);
 
                 LineSegment segment = new(new Point(x, y), isStroked: true);
                 figurLinie.Segments.Add(segment);
