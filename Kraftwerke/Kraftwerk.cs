@@ -1,4 +1,4 @@
-﻿namespace Stromnetz
+﻿namespace Stromnetz.Kraftwerke
 {
     internal abstract class Kraftwerk
     {
