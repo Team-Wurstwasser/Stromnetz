@@ -19,7 +19,7 @@
                 <ImageBrush ImageSource="/Assets/Gesamt.png" Stretch="Uniform"/>
             </Canvas.Background>
         </Canvas>
-        
+
         <Canvas x:Name="Graphfeld" Grid.Row="1" Background="#838383" MinHeight="100">
             <Path x:Name="GraphPath" Fill="LightYellow"/>
             <Path x:Name="LinieMaxGraph" Stroke="Red" StrokeThickness="5"/>
