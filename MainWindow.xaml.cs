@@ -15,10 +15,12 @@ namespace Stromnetz
 
         private async Task SimulationsLoop()
         {
+            ZeichneGraph();
+
             while (!simulationsStatus.SimulationOver)
             {
-                ZeichneGraph();
                 await Task.Delay(100);
+                ZeichneGraph();
             }
         }
 
