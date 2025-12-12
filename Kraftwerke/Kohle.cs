@@ -2,5 +2,9 @@
 {
     internal class Kohle : KraftwUmweltschädlich
     {
+        public Kohle()
+        {
+            
+        }
     }
 }

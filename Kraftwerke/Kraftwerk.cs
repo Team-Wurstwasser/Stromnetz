@@ -2,6 +2,7 @@
 {
     internal abstract class Kraftwerk
     {
-        private double Produktionsmenge;
+        private double Produktionsmenge; // in GW
+        private int MaxProduktion; // in GW
     }
 }

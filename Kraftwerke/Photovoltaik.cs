@@ -2,5 +2,9 @@
 {
     internal class Photovoltaik : KraftwUmweltfreundlich
     {
+        public Photovoltaik()
+        {
+
+        }
     }
 }

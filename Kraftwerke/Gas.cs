@@ -2,5 +2,9 @@
 {
     internal class Gas : KraftwUmweltschädlich
     {
+        public Gas() 
+        {
+
+        }
     }
 }

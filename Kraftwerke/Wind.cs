@@ -2,5 +2,9 @@
 {
     internal class Wind : KraftwUmweltfreundlich
     {
+        public Wind()
+        {
+
+        }
     }
 }

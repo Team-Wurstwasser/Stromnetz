@@ -2,5 +2,9 @@
 {
     internal class Wasser : KraftwUmweltfreundlich
     {
+        public Wasser()
+        {
+
+        }
     }
 }
