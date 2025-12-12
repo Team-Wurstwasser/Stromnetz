@@ -11,16 +11,6 @@ namespace Stromnetz
         {
             InitializeComponent();
             Graphfeld.SizeChanged += Graphfeld_GrößeGeändert;
-            simulationsStatus.SetGraphMaxDaten(100);
-            simulationsStatus.SetGraphMaxDaten(80);
-            simulationsStatus.SetGraphMaxDaten(70);
-            simulationsStatus.SetGraphMaxDaten(60);
-            simulationsStatus.SetGraphMaxDaten(50);
-            simulationsStatus.SetGraphDaten(100);
-            simulationsStatus.SetGraphDaten(80);
-            simulationsStatus.SetGraphDaten(70);
-            simulationsStatus.SetGraphDaten(60);
-            simulationsStatus.SetGraphDaten(50);
         }
 
         private async Task SimulationsLoop()
@@ -39,7 +29,7 @@ namespace Stromnetz
         private void ZeichneMaxGraph()
         {
             int margin = 15;
-            int schrittweite = 10;
+            int schrittweite = 20;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
             const double MAX_WERT = Simulationsstatus.MAX_WERT;
@@ -59,8 +49,8 @@ namespace Stromnetz
 
             for (int i = 1; i < simulationsStatus.GraphMaxDaten.Count; i++)
             {
-                double x = i + 1 * schrittweite;
-                double y = nutzbareHöhe * (1 - simulationsStatus.GraphMaxDaten[i] / MAX_WERT);
+                double x = (i + 1) * schrittweite;
+                double y = margin + nutzbareHöhe * (1 - simulationsStatus.GraphMaxDaten[i] / MAX_WERT);
 
                 LineSegment segment = new(new Point(x, y), isStroked: true);
                 figurLinie.Segments.Add(segment);
@@ -73,21 +63,60 @@ namespace Stromnetz
         private void ZeichneGraph()
         {
             int margin = 15;
-            int schrittweite = 10;
+            int schrittweite = 20;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
             const double MAX_WERT = Simulationsstatus.MAX_WERT;
+            double bodenY = Graphfeld.ActualHeight;
             double startY = margin + nutzbareHöhe;
 
             if (simulationsStatus.GraphDaten.Count == 0)
             {
+                LinieGraph.Data = null;
                 GraphPath.Data = null;
                 return;
             }
 
+            PathGeometry graphLinie = new();
+            PathGeometry graphPath = new();
+
+            PathFigure figurLinie = new()
+            {
+                StartPoint = new Point(0, startY)
+            };
+
+            PathFigure figurPath = new()
+            {
+                StartPoint = new Point(0, bodenY),
+                IsClosed = true
+            };
+
+            double letzterX = 0;
+
+            for (int i = 0; i < simulationsStatus.GraphDaten.Count; i++)
+            {
+                double x = (i + 1) * schrittweite;
+                double y = margin + nutzbareHöhe * (1 - simulationsStatus.GraphDaten[i] / MAX_WERT);
+
+                letzterX = x;
+
+                Point aktuellerPunkt = new(x, y);
+
+                LineSegment segmentLinie = new(aktuellerPunkt, isStroked: true);
+                LineSegment segmentPath = new(aktuellerPunkt, isStroked: true);
+
+                figurLinie.Segments.Add(segmentLinie);
+                figurPath.Segments.Add(segmentPath);
+            }
+
+            figurPath.Segments.Add(new LineSegment(new Point(letzterX, bodenY), isStroked: true));
+
+            graphLinie.Figures.Add(figurLinie);
+            graphPath.Figures.Add(figurPath);
+
+            LinieGraph.Data = graphLinie;
+            GraphPath.Data = graphPath;
         }
-
-
 
         private async void Landschaftsfeld_Loaded(object sender, RoutedEventArgs e)
         {
