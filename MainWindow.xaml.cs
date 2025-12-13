@@ -6,12 +6,10 @@ namespace Stromnetz
     public partial class MainWindow : Window
     {
         private readonly Simulationsstatus simulationsStatus = new();
-        readonly Random random = new();
 
         public MainWindow()
         {
             InitializeComponent();
-            Graphfeld.SizeChanged += Graphfeld_GrößeGeändert;
         }
 
         private async Task SimulationsLoop()
@@ -21,7 +19,7 @@ namespace Stromnetz
 
             while (!simulationsStatus.SimulationOver)
             {
-                await Task.Delay(1000);
+                await Task.Delay(100);
                 ZeichneMaxGraph();
                 ZeichneGraph();
             }
@@ -92,6 +90,8 @@ namespace Stromnetz
                 IsClosed = true
             };
 
+            figurPath.Segments.Add(new LineSegment(new Point(0, startY), isStroked: true));
+
             double letzterX = 0;
 
             for (int i = 0; i < simulationsStatus.GraphDaten.Count; i++)
@@ -122,11 +122,6 @@ namespace Stromnetz
         private async void Landschaftsfeld_Loaded(object sender, RoutedEventArgs e)
         {
             await SimulationsLoop();
-        }
-
-        private void Graphfeld_GrößeGeändert(object sender, SizeChangedEventArgs e)
-        {
-            ZeichneMaxGraph();
         }
     }
 }
