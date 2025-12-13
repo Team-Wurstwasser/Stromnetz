@@ -46,13 +46,13 @@ namespace Stromnetz
                 StartPoint = new Point(0, startY)
             };
 
-            for (int i = 1; i < simulationsStatus.GraphMaxDaten.Count; i++)
+            for (int i = 0; i < simulationsStatus.GraphMaxDaten.Count; i++)
             {
                 double x = (i + 1) * schrittweite;
                 double y = margin + nutzbareHöhe * (1 - simulationsStatus.GraphMaxDaten[i] / MAX_WERT);
 
-                LineSegment segment = new(new Point(x, y), isStroked: true);
-                figurLinie.Segments.Add(segment);
+                LineSegment segmentLinie = new(new Point(x, y), isStroked: true);
+                figurLinie.Segments.Add(segmentLinie);
             }
 
             graphLinie.Figures.Add(figurLinie);
