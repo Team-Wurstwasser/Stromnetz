@@ -6,6 +6,7 @@ namespace Stromnetz
     public partial class MainWindow : Window
     {
         private readonly Simulationsstatus simulationsStatus = new();
+        readonly Random random = new();
 
         public MainWindow()
         {
@@ -20,7 +21,7 @@ namespace Stromnetz
 
             while (!simulationsStatus.SimulationOver)
             {
-                await Task.Delay(100);
+                await Task.Delay(1000);
                 ZeichneMaxGraph();
                 ZeichneGraph();
             }
@@ -28,8 +29,8 @@ namespace Stromnetz
 
         private void ZeichneMaxGraph()
         {
-            int margin = 15;
-            int schrittweite = 20;
+            const int margin = 15;
+            double schrittweite = Graphfeld.ActualWidth / 100;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
             const double MAX_WERT = Simulationsstatus.MAX_WERT;
@@ -62,8 +63,8 @@ namespace Stromnetz
 
         private void ZeichneGraph()
         {
-            int margin = 15;
-            int schrittweite = 20;
+            const int margin = 15;
+            double schrittweite = Graphfeld.ActualWidth / 100;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
             const double MAX_WERT = Simulationsstatus.MAX_WERT;
