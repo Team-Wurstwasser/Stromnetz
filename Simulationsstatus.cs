@@ -6,7 +6,7 @@
 
         public bool SimulationOver { get; private set; }
 
-        public List<double> GraphMaxDaten { get;} = [];
+        public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
 
         public void SetGraphMaxDaten(double wert)
