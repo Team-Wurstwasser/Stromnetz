@@ -6,8 +6,8 @@
         xmlns:local="clr-namespace:Stromnetz"
         mc:Ignorable="d"
         Title="Stromnetz" 
-        Height="725" Width="1000"
-        MinHeight="725" MinWidth="1000">
+        Height="725" Width="1025"
+        MinHeight="725" MinWidth="1025">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="4*"/>
@@ -15,7 +15,7 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
-            <Image Source="/Assets/Gesamt.png" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="Hintergrundbild"/>
+            <Image Source="/Assets/Gesamt2.png" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="Hintergrundbild"/>
             <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Canvas x:Name="Landschaftsfeld" 
                         Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" 
