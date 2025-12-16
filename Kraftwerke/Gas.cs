@@ -1,6 +1,6 @@
 ﻿namespace Stromnetz.Kraftwerke
 {
-    internal class Gas : KraftwUmweltschädlich
+    internal class Gas : Umweltschädlich
     {
         public Gas() 
         {

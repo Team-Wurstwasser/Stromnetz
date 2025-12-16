@@ -1,6 +1,6 @@
 ﻿namespace Stromnetz.Kraftwerke
 {
-    internal class Kohle : KraftwUmweltschädlich
+    internal class Kohle : Umweltschädlich
     {
         public Kohle()
         {

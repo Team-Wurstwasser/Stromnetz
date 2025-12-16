@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Stromnetz.Kraftwerke
 {
-    internal class KraftwUmweltschädlich : Kraftwerk
+    internal class Umweltschädlich : Kraftwerk
     {
     }
 }

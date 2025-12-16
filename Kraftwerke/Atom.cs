@@ -1,6 +1,6 @@
 ﻿namespace Stromnetz.Kraftwerke
 {
-    internal class Atom : KraftwUmweltfreundlich
+    internal class Atom : Umweltfreundlich
     {
         public Atom()
         {
