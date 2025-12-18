@@ -14,15 +14,20 @@ namespace Stromnetz
 
         private async Task SimulationsLoop()
         {
-            ZeichneMaxGraph();
-            ZeichneGraph();
+            Zeichne();
 
             while (!simulationsStatus.SimulationOver)
             {
                 await Task.Delay(100);
-                ZeichneMaxGraph();
-                ZeichneGraph();
+                Zeichne();
             }
+            ToggleGameOverMenu();
+        }
+
+        private void Zeichne()
+        {
+            ZeichneMaxGraph();
+            ZeichneGraph();
         }
 
         private void ZeichneMaxGraph()
@@ -121,8 +126,30 @@ namespace Stromnetz
             GraphPath.Data = graphPath;
         }
 
+        private void ToggleGameOverMenu()
+        {
+            if (simulationsStatus.SimulationOver)
+            {
+                SimulationOverMenu.Visibility = Visibility.Visible;
+                Graphfeld.Visibility = Visibility.Hidden;
+                Simulationsfeld.Visibility = Visibility.Hidden;
+            }
+            else
+            {
+                SimulationOverMenu.Visibility = Visibility.Hidden;
+                Graphfeld.Visibility = Visibility.Visible;
+                Simulationsfeld.Visibility = Visibility.Visible;
+            }
+        }
+
         private async void Landschaftsfeld_Loaded(object sender, RoutedEventArgs e)
         {
+            await SimulationsLoop();
+        }
+
+        private async void PlayAgain_Click(object sender, RoutedEventArgs e)
+        {
+            ToggleGameOverMenu();
             await SimulationsLoop();
         }
     }
