@@ -4,7 +4,7 @@
     {
         public const int MAX_WERT = 100;
 
-        public bool SimulationOver { get; private set; }
+        public bool SimulationOver { get; set; }
 
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
