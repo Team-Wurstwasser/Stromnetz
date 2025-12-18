@@ -9,6 +9,16 @@
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
 
+        public double[] Kraftwerk_percentage { get; set; }
+
+        public double Current_Co2 { get; }
+
+        public double Gesamt_Co2 { get; }
+
+        public double ZuwenigEnegie { get; }
+
+        public double ZuvielEnergie { get; }
+
         public void SetGraphMaxDaten(double wert)
         {
             if (wert > MAX_WERT){wert = MAX_WERT;}
