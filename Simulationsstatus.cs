@@ -9,7 +9,7 @@
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
 
-        public double[] Kraftwerk_percentage { get; set; }
+        public double[] Kraftwerk_percentage { get; set; } = [6];
 
         public double Current_Co2 { get; }
 
