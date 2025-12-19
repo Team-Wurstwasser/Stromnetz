@@ -1,4 +1,6 @@
-﻿namespace Stromnetz
+﻿using Stromnetz.Kraftwerke;
+
+namespace Stromnetz
 {
     internal class Simulationsstatus
     {
@@ -20,6 +22,13 @@
         public double GesamtZuvielEnergie { get; private set; }
 
         public double EnergieDiff { get; private set; }
+
+        private readonly Umweltschädlich kohle = new();
+        private readonly Umweltschädlich gas = new();
+        private readonly Umweltfreundlich atom = new();
+        private readonly Umweltfreundlich wind = new();
+        private readonly Umweltfreundlich solar = new();
+        private readonly Umweltfreundlich wasser = new();
 
         public void SetGraphMaxDaten(double wert)
         {
