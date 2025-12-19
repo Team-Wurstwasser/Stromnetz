@@ -129,8 +129,7 @@ namespace Stromnetz
         private void SetUiState(bool isSimulationRunning)
         {
             SimulationOverMenu.Visibility = isSimulationRunning ? Visibility.Hidden : Visibility.Visible;
-            Graphfeld.Visibility = isSimulationRunning ? Visibility.Visible : Visibility.Hidden;
-            Simulationsfeld.Visibility = isSimulationRunning ? Visibility.Visible : Visibility.Hidden;
+            Simulationsebene.Visibility = isSimulationRunning ? Visibility.Visible : Visibility.Hidden;
 
             SimulationStartMenu.Visibility = Visibility.Hidden;
         }
