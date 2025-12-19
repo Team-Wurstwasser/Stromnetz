@@ -22,6 +22,8 @@ namespace Stromnetz
                 Zeichne();
                 simulationsStatus.Update();
             }
+
+            UpdateSimulationOverMenu();
             SetUiState(false);
         }
 
@@ -149,6 +151,13 @@ namespace Stromnetz
             }
         }
 
+        private void UpdateSimulationOverMenu()
+        {
+            OverGesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} kg";
+            OverGesamtZuwenig.Text = $"{simulationsStatus.GesamtZuwenigEnergie:F2} MWh";
+            OverGesamtZuviel.Text = $"{simulationsStatus.GesamtZuvielEnergie:F2} MWh";
+        }
+
         private void SetUiState(bool isSimulationRunning)
         {
             SimulationOverMenu.Visibility = isSimulationRunning ? Visibility.Hidden : Visibility.Visible;
@@ -169,13 +178,13 @@ namespace Stromnetz
             }
         }
 
-        private async void Play_Click(object sender, RoutedEventArgs e)
+        private async void Start_Click(object sender, RoutedEventArgs e)
         {
             SetUiState(true);
             await SimulationsLoop();
         }
 
-        private async void PlayAgain_Click(object sender, RoutedEventArgs e)
+        private async void StartAgain_Click(object sender, RoutedEventArgs e)
         {
             simulationsStatus = new Simulationsstatus();
 

@@ -39,28 +39,21 @@
                     <Viewbox>
                         <StackPanel Margin="5">
                             <TextBlock Text="Statistiken" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-
                             <TextBlock Text="JETZT" Foreground="LightGray" FontSize="12" FontWeight="SemiBold" />
                             <Separator Background="LightGray" Margin="0,5,0,10"/>
-
                             <StackPanel Margin="5">
                                 <TextBlock Text="CO2 Ausstoß" Foreground="LightGray" FontSize="10"/>
                                 <TextBlock x:Name="CurrentCo2" Foreground="White" FontSize="18" FontWeight="Medium" Margin="0,0,0,10"/>
-
                                 <TextBlock Text="Energie Status" Foreground="LightGray" FontSize="10"/>
                                 <TextBlock x:Name="EnergieStatus" Foreground="White" FontSize="18" FontWeight="Medium" Margin="0,0,0,10"/>
                             </StackPanel>
-
                             <TextBlock Text="GESAMT" Foreground="LightGray" FontSize="12" FontWeight="SemiBold"/>
                             <Separator Background="LightGray" Margin="0,5,0,10"/>
-
                             <StackPanel Margin="5">
                                 <TextBlock Text="CO2 Emissionen" Foreground="LightGray" FontSize="10"/>
                                 <TextBlock x:Name="GesamtCo2" Foreground="White" FontSize="18" FontWeight="Medium" Margin="0,0,0,10"/>
-
                                 <TextBlock Text="Energiemangel" Foreground="LightGray" FontSize="10"/>
                                 <TextBlock x:Name="GesamtZuwenig" Foreground="White" FontSize="18" FontWeight="Medium" Margin="0,0,0,10"/>
-
                                 <TextBlock Text="Energieüberschuss" Foreground="LightGray" FontSize="10"/>
                                 <TextBlock x:Name="GesamtZuviel" Foreground="White" FontSize="18" FontWeight="Medium" Margin="0,0,0,10"/>
                             </StackPanel>
@@ -77,17 +70,46 @@
         </Grid>
 
         <Grid x:Name="SimulationStartMenu" Background="#CC000000" Visibility="Visible">
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                <TextBlock Text="Simulation Stromnetz" FontSize="48" TextAlignment="Center"/>
-                <Button Content="Play" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="Play_Click"/>
-            </StackPanel>
+            <Viewbox>
+                <StackPanel Margin="40">
+                    <TextBlock Text="Simulation Stromnetz" FontSize="48" TextAlignment="Center" Margin="0,0,0,40"/>
+                    <Button Content="Start" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="Start_Click"/>
+                </StackPanel>
+            </Viewbox>
         </Grid>
-        
+
         <Grid x:Name="SimulationOverMenu" Background="#CC000000" Visibility="Hidden">
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                <TextBlock Text="Simulation Over" FontSize="48" TextAlignment="Center"/>
-                <Button Content="Play Again" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="PlayAgain_Click"/>
-            </StackPanel>
+            <Viewbox Margin="100">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="Simulation Over" FontSize="48" TextAlignment="Center"/>
+                    <StackPanel Margin="10,0,10,30">
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="ÖKOLOGISCHER FUSSABDRUCK" Foreground="LightGray" FontSize="10" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="OverGesamtCo2" Foreground="White" FontSize="22" FontWeight="SemiBold"/>
+                                <TextBlock Text=" kg CO2 - Gesamte Emissionen" Foreground="#88FFFFFF" FontSize="14" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="VERSORGUNGSLÜCKE" Foreground="LightGray" FontSize="10" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="OverGesamtZuwenig" Foreground="White" FontSize="22" FontWeight="SemiBold"/>
+                                <TextBlock Text=" kWh - Insgesamt zu wenig Energie" Foreground="#88FFFFFF" FontSize="14" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel>
+                            <TextBlock Text="NETZÜBERLASTUNG" Foreground="LightGray" FontSize="10" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="OverGesamtZuviel" Foreground="White" FontSize="22" FontWeight="SemiBold"/>
+                                <TextBlock Text=" kWh - Insgesamt zu viel Energie" Foreground="#88FFFFFF" FontSize="14" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button Content="Start Again" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="StartAgain_Click"/>
+                </StackPanel>
+           </Viewbox>
         </Grid>
     </Grid>
 </Window>
