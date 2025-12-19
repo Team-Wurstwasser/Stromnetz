@@ -134,7 +134,19 @@ namespace Stromnetz
             GesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} kg";
             GesamtZuwenig.Text = $"{simulationsStatus.GesamtZuwenigEnergie:F2} MWh";
             GesamtZuviel.Text = $"{simulationsStatus.GesamtZuvielEnergie:F2} MWh";
-            EnergieStatus.Text = $"+{simulationsStatus.EnergieDiff:F2} MWh";
+
+            if (simulationsStatus.EnergieDiff > 0)
+            {
+                EnergieStatus.Text = $"+{simulationsStatus.EnergieDiff:F2} MWh";
+            }
+            else if (simulationsStatus.EnergieDiff < 0)
+            {
+                EnergieStatus.Text = $"{simulationsStatus.EnergieDiff:F2} MWh";
+            }
+            else
+            {
+                EnergieStatus.Text = "0.00 MWh";
+            }
         }
 
         private void SetUiState(bool isSimulationRunning)
