@@ -9,41 +9,41 @@
         Height="725" Width="1025"
         MinHeight="725" MinWidth="1025">
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="4*"/>
-            <RowDefinition Height="1*"/>
-        </Grid.RowDefinitions>
+        <Grid x:Name="Simulationsebene" Visibility="Hidden">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="4*"/>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
 
-        <Grid x:Name="Simulationsfeld" Grid.Row="0" Visibility="Hidden">
-            <Image Source="/Assets/Gesamt2.png" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="Hintergrundbild"/>
-            <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Canvas x:Name="Landschaftsfeld"
-                        Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" 
-                        Height="{Binding ElementName=Hintergrundbild, Path=Source.Height}">
-                    <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical"/>
-                    <Slider x:Name="Wind" Canvas.Left="600" Canvas.Top="252" Width="18" Height="150" Orientation="Vertical"/>
-                    <Slider x:Name="Gas" Canvas.Left="1349" Canvas.Top="138" Width="18" Height="150" Orientation="Vertical"/>
-                    <Slider x:Name="Kohle" Canvas.Left="1349" Canvas.Top="330" Width="18" Height="150" Orientation="Vertical"/>
-                    <Slider x:Name="Solar" Canvas.Left="400" Canvas.Top="540" Width="18" Height="150" Orientation="Vertical"/>
-                    <Slider x:Name="Wasser" Canvas.Left="780" Canvas.Top="445" Width="18" Height="150" Orientation="Vertical"/>
-                </Canvas>
-            </Viewbox>
+            <Grid Grid.Row="0">
+                <Image Source="/Assets/Gesamt2.png" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="Hintergrundbild"/>
+                <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Canvas Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" Height="{Binding ElementName=Hintergrundbild, Path=Source.Height}">
+                        <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical"/>
+                        <Slider x:Name="Wind" Canvas.Left="600" Canvas.Top="252" Width="18" Height="150" Orientation="Vertical"/>
+                        <Slider x:Name="Gas" Canvas.Left="1349" Canvas.Top="138" Width="18" Height="150" Orientation="Vertical"/>
+                        <Slider x:Name="Kohle" Canvas.Left="1349" Canvas.Top="330" Width="18" Height="150" Orientation="Vertical"/>
+                        <Slider x:Name="Solar" Canvas.Left="400" Canvas.Top="540" Width="18" Height="150" Orientation="Vertical"/>
+                        <Slider x:Name="Wasser" Canvas.Left="780" Canvas.Top="445" Width="18" Height="150" Orientation="Vertical"/>
+                    </Canvas>
+                </Viewbox>
+            </Grid>
+
+            <Canvas x:Name="Graphfeld" Grid.Row="1" Background="#838383" MinHeight="100">
+                <Path x:Name="GraphPath" Fill="LightYellow"/>
+                <Path x:Name="LinieMaxGraph" Stroke="Red" StrokeThickness="5"/>
+                <Path x:Name="LinieGraph" Stroke="Yellow" StrokeThickness="2"/>
+            </Canvas>
         </Grid>
 
-        <Canvas x:Name="Graphfeld" Grid.Row="1" Background="#838383" MinHeight="100" Visibility="Hidden">
-            <Path x:Name="GraphPath" Fill="LightYellow"/>
-            <Path x:Name="LinieMaxGraph" Stroke="Red" StrokeThickness="5"/>
-            <Path x:Name="LinieGraph" Stroke="Yellow" StrokeThickness="2"/>
-        </Canvas>
-        
-        <Grid x:Name="SimulationStartMenu" Grid.RowSpan="2" Background="#CC000000" Visibility="Visible">
+        <Grid x:Name="SimulationStartMenu" Background="#CC000000" Visibility="Visible">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <TextBlock Text="Simulation Stromnetz" FontSize="48" TextAlignment="Center"/>
                 <Button Content="Play" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="Play_Click"/>
             </StackPanel>
         </Grid>
         
-        <Grid x:Name="SimulationOverMenu" Grid.RowSpan="2" Background="#CC000000" Visibility="Hidden">
+        <Grid x:Name="SimulationOverMenu" Background="#CC000000" Visibility="Hidden">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <TextBlock Text="Simulation Over" FontSize="48" TextAlignment="Center"/>
                 <Button Content="Play Again" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="PlayAgain_Click"/>
