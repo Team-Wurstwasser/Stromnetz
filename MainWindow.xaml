@@ -14,11 +14,10 @@
             <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
 
-        <Grid x:Name="Simulationsfeld" Grid.Row="0" Visibility="Visible">
+        <Grid x:Name="Simulationsfeld" Grid.Row="0" Visibility="Hidden">
             <Image Source="/Assets/Gesamt2.png" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="Hintergrundbild"/>
             <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Canvas x:Name="Landschaftsfeld"
-                        Loaded="Landschaftsfeld_Loaded"
                         Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" 
                         Height="{Binding ElementName=Hintergrundbild, Path=Source.Height}">
                     <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical"/>
@@ -31,12 +30,19 @@
             </Viewbox>
         </Grid>
 
-        <Canvas x:Name="Graphfeld" Grid.Row="1" Background="#838383" MinHeight="100" Visibility="Visible">
+        <Canvas x:Name="Graphfeld" Grid.Row="1" Background="#838383" MinHeight="100" Visibility="Hidden">
             <Path x:Name="GraphPath" Fill="LightYellow"/>
             <Path x:Name="LinieMaxGraph" Stroke="Red" StrokeThickness="5"/>
             <Path x:Name="LinieGraph" Stroke="Yellow" StrokeThickness="2"/>
         </Canvas>
-
+        
+        <Grid x:Name="SimulationStartMenu" Grid.RowSpan="2" Background="#CC000000" Visibility="Visible">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Simulation Stromnetz" FontSize="48" TextAlignment="Center"/>
+                <Button Content="Play" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="Play_Click"/>
+            </StackPanel>
+        </Grid>
+        
         <Grid x:Name="SimulationOverMenu" Grid.RowSpan="2" Background="#CC000000" Visibility="Hidden">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <TextBlock Text="Simulation Over" FontSize="48" TextAlignment="Center"/>

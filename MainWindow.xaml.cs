@@ -128,7 +128,7 @@ namespace Stromnetz
 
         private void ToggleGameOverMenu()
         {
-            if (simulationsStatus.SimulationOver)
+            if (SimulationStartMenu.Visibility != Visibility.Hidden || simulationsStatus.SimulationOver)
             {
                 SimulationOverMenu.Visibility = Visibility.Visible;
                 Graphfeld.Visibility = Visibility.Hidden;
@@ -142,8 +142,10 @@ namespace Stromnetz
             }
         }
 
-        private async void Landschaftsfeld_Loaded(object sender, RoutedEventArgs e)
+        private async void Play_Click(object sender, RoutedEventArgs e)
         {
+            SimulationStartMenu.Visibility = Visibility.Hidden;
+            ToggleGameOverMenu();
             await SimulationsLoop();
         }
 
