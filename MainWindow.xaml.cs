@@ -21,7 +21,7 @@ namespace Stromnetz
                 await Task.Delay(100);
                 Zeichne();
             }
-            ToggleGameOverMenu();
+            SetUiState(false);
         }
 
         private void Zeichne()
@@ -126,32 +126,24 @@ namespace Stromnetz
             GraphPath.Data = graphPath;
         }
 
-        private void ToggleGameOverMenu()
+        private void SetUiState(bool isSimulationRunning)
         {
-            if (SimulationStartMenu.Visibility != Visibility.Hidden || simulationsStatus.SimulationOver)
-            {
-                SimulationOverMenu.Visibility = Visibility.Visible;
-                Graphfeld.Visibility = Visibility.Hidden;
-                Simulationsfeld.Visibility = Visibility.Hidden;
-            }
-            else
-            {
-                SimulationOverMenu.Visibility = Visibility.Hidden;
-                Graphfeld.Visibility = Visibility.Visible;
-                Simulationsfeld.Visibility = Visibility.Visible;
-            }
+            SimulationOverMenu.Visibility = isSimulationRunning ? Visibility.Hidden : Visibility.Visible;
+            Graphfeld.Visibility = isSimulationRunning ? Visibility.Visible : Visibility.Hidden;
+            Simulationsfeld.Visibility = isSimulationRunning ? Visibility.Visible : Visibility.Hidden;
+
+            SimulationStartMenu.Visibility = Visibility.Hidden;
         }
 
         private async void Play_Click(object sender, RoutedEventArgs e)
         {
-            SimulationStartMenu.Visibility = Visibility.Hidden;
-            ToggleGameOverMenu();
+            SetUiState(true);
             await SimulationsLoop();
         }
 
         private async void PlayAgain_Click(object sender, RoutedEventArgs e)
         {
-            ToggleGameOverMenu();
+            SetUiState(true);
             await SimulationsLoop();
         }
     }
