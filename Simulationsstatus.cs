@@ -4,20 +4,20 @@
     {
         public const int MAX_WERT = 100;
 
-        public bool SimulationOver { get; set; }
+        public bool SimulationOver { get; private set; }
 
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
 
         public int[] Kraftwerk_Percentage { get; } = new int[6];
 
-        public double Current_Co2 { get; }
+        public double Current_Co2 { get; private set; }
 
-        public double Gesamt_Co2 { get; }
+        public double Gesamt_Co2 { get; private set; }
 
-        public double ZuwenigEnegie { get; }
+        public double ZuwenigEnegie { get; private set; }
 
-        public double ZuvielEnergie { get; }
+        public double ZuvielEnergie { get; private set; }
 
         public void SetGraphMaxDaten(double wert)
         {
@@ -41,6 +41,11 @@
             Kraftwerk_Percentage[3] = kohle;
             Kraftwerk_Percentage[4] = solar;
             Kraftwerk_Percentage[5] = wasser;
+        }
+
+        public void Update()
+        {
+
         }
     }
 }
