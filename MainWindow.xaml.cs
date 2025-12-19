@@ -5,7 +5,7 @@ namespace Stromnetz
 {
     public partial class MainWindow : Window
     {
-        private readonly Simulationsstatus simulationsStatus = new();
+        private Simulationsstatus simulationsStatus = new();
 
         public MainWindow()
         {
@@ -20,6 +20,7 @@ namespace Stromnetz
             {
                 await Task.Delay(100);
                 Zeichne();
+                simulationsStatus.Update();
             }
             SetUiState(false);
         }
@@ -28,6 +29,7 @@ namespace Stromnetz
         {
             ZeichneMaxGraph();
             ZeichneGraph();
+            UpdateSeitenLeiste();
         }
 
         private void ZeichneMaxGraph()
@@ -126,6 +128,11 @@ namespace Stromnetz
             GraphPath.Data = graphPath;
         }
 
+        private void UpdateSeitenLeiste()
+        {
+
+        }
+
         private void SetUiState(bool isSimulationRunning)
         {
             SimulationOverMenu.Visibility = isSimulationRunning ? Visibility.Hidden : Visibility.Visible;
@@ -154,6 +161,8 @@ namespace Stromnetz
 
         private async void PlayAgain_Click(object sender, RoutedEventArgs e)
         {
+            simulationsStatus = new Simulationsstatus();
+
             SetUiState(true);
             await SimulationsLoop();
         }
