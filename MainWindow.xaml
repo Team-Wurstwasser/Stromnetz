@@ -6,8 +6,8 @@
         xmlns:local="clr-namespace:Stromnetz"
         mc:Ignorable="d"
         Title="Stromnetz" 
-        Height="725" Width="1025"
-        MinHeight="725" MinWidth="1025">
+        Height="725" Width="1153"
+        MinHeight="725" MinWidth="1153">
     <Grid>
         <Grid x:Name="Simulationsebene" Visibility="Hidden">
             <Grid.RowDefinitions>
@@ -16,20 +16,33 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0">
-                <Image Source="/Assets/Gesamt2.png" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="Hintergrundbild"/>
-                <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Canvas Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" Height="{Binding ElementName=Hintergrundbild, Path=Source.Height}">
-                        <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
-                        <Slider x:Name="Wind" Canvas.Left="600" Canvas.Top="252" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
-                        <Slider x:Name="Gas" Canvas.Left="1349" Canvas.Top="138" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
-                        <Slider x:Name="Kohle" Canvas.Left="1349" Canvas.Top="330" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
-                        <Slider x:Name="Solar" Canvas.Left="400" Canvas.Top="540" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
-                        <Slider x:Name="Wasser" Canvas.Left="780" Canvas.Top="445" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
-                    </Canvas>
-                </Viewbox>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="8*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Grid Grid.Column="0">
+                    <Image Source="/Assets/Gesamt2.png" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center" x:Name="Hintergrundbild"/>
+                    <Viewbox Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Canvas Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" Height="{Binding ElementName=Hintergrundbild, Path=Source.Height}">
+                            <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                            <Slider x:Name="Wind" Canvas.Left="600" Canvas.Top="252" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                            <Slider x:Name="Gas" Canvas.Left="1349" Canvas.Top="138" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                            <Slider x:Name="Kohle" Canvas.Left="1349" Canvas.Top="330" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                            <Slider x:Name="Solar" Canvas.Left="400" Canvas.Top="540" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                            <Slider x:Name="Wasser" Canvas.Left="780" Canvas.Top="445" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                        </Canvas>
+                    </Viewbox>
+                </Grid>
+                
+                <Border Grid.Column="1" Background="#CC000000">
+                    <StackPanel Margin="15">
+
+                    </StackPanel>
+                </Border>
             </Grid>
 
-            <Canvas x:Name="Graphfeld" Grid.Row="1" Background="#838383" MinHeight="100">
+            <Canvas x:Name="Graphfeld" Grid.Row="1" Background="#838383">
                 <Path x:Name="GraphPath" Fill="LightYellow"/>
                 <Path x:Name="LinieMaxGraph" Stroke="Red" StrokeThickness="5"/>
                 <Path x:Name="LinieGraph" Stroke="Yellow" StrokeThickness="2"/>
