@@ -9,7 +9,7 @@
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
 
-        public double[] Kraftwerk_percentage { get; set; } = [6];
+        public int[] Kraftwerk_Percentage { get; } = new int[6];
 
         public double Current_Co2 { get; }
 
@@ -31,6 +31,16 @@
             if (wert > MAX_WERT) { wert = MAX_WERT; }
             if (wert < 0) { wert = 0; }
             GraphDaten.Add(wert);
+        }
+
+        public void SetKraftwerkPercentage(int atom, int wind, int gas, int kohle, int solar, int wasser)
+        {
+            Kraftwerk_Percentage[0] = atom;
+            Kraftwerk_Percentage[1] = wind;
+            Kraftwerk_Percentage[2] = gas;
+            Kraftwerk_Percentage[3] = kohle;
+            Kraftwerk_Percentage[4] = solar;
+            Kraftwerk_Percentage[5] = wasser;
         }
     }
 }

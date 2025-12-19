@@ -19,12 +19,12 @@
                 <Image Source="/Assets/Gesamt2.png" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="Hintergrundbild"/>
                 <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Canvas Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" Height="{Binding ElementName=Hintergrundbild, Path=Source.Height}">
-                        <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical"/>
-                        <Slider x:Name="Wind" Canvas.Left="600" Canvas.Top="252" Width="18" Height="150" Orientation="Vertical"/>
-                        <Slider x:Name="Gas" Canvas.Left="1349" Canvas.Top="138" Width="18" Height="150" Orientation="Vertical"/>
-                        <Slider x:Name="Kohle" Canvas.Left="1349" Canvas.Top="330" Width="18" Height="150" Orientation="Vertical"/>
-                        <Slider x:Name="Solar" Canvas.Left="400" Canvas.Top="540" Width="18" Height="150" Orientation="Vertical"/>
-                        <Slider x:Name="Wasser" Canvas.Left="780" Canvas.Top="445" Width="18" Height="150" Orientation="Vertical"/>
+                        <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                        <Slider x:Name="Wind" Canvas.Left="600" Canvas.Top="252" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                        <Slider x:Name="Gas" Canvas.Left="1349" Canvas.Top="138" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                        <Slider x:Name="Kohle" Canvas.Left="1349" Canvas.Top="330" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                        <Slider x:Name="Solar" Canvas.Left="400" Canvas.Top="540" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
+                        <Slider x:Name="Wasser" Canvas.Left="780" Canvas.Top="445" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
                     </Canvas>
                 </Viewbox>
             </Grid>
