@@ -9,15 +9,15 @@
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
 
-        public int[] Kraftwerk_Percentage { get; } = new int[6];
+        public int[] KraftwerkPercentage { get; } = new int[6];
 
-        public double Current_Co2 { get; private set; }
+        public double CurrentCo2 { get; private set; }
 
-        public double Gesamt_Co2 { get; private set; }
+        public double GesamtCo2 { get; private set; }
 
-        public double ZuwenigEnegie { get; private set; }
+        public double GesamtZuwenigEnegie { get; private set; }
 
-        public double ZuvielEnergie { get; private set; }
+        public double GesamtZuvielEnergie { get; private set; }
 
         public void SetGraphMaxDaten(double wert)
         {
@@ -35,12 +35,12 @@
 
         public void SetKraftwerkPercentage(int atom, int wind, int gas, int kohle, int solar, int wasser)
         {
-            Kraftwerk_Percentage[0] = atom;
-            Kraftwerk_Percentage[1] = wind;
-            Kraftwerk_Percentage[2] = gas;
-            Kraftwerk_Percentage[3] = kohle;
-            Kraftwerk_Percentage[4] = solar;
-            Kraftwerk_Percentage[5] = wasser;
+            KraftwerkPercentage[0] = atom;
+            KraftwerkPercentage[1] = wind;
+            KraftwerkPercentage[2] = gas;
+            KraftwerkPercentage[3] = kohle;
+            KraftwerkPercentage[4] = solar;
+            KraftwerkPercentage[5] = wasser;
         }
 
         public void Update()
