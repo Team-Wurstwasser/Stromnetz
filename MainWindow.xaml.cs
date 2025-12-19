@@ -130,7 +130,10 @@ namespace Stromnetz
 
         private void UpdateSeitenLeiste()
         {
-
+            CurrentCo2.Text = $"{simulationsStatus.CurrentCo2:F2} kg";
+            GesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} kg";
+            GesamtZuwenig.Text = $"{simulationsStatus.GesamtZuwenigEnegie:F2} MWh";
+            GesamtZuviel.Text = $"{simulationsStatus.GesamtZuvielEnergie:F2} MWh";
         }
 
         private void SetUiState(bool isSimulationRunning)
