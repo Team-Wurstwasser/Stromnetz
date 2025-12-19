@@ -15,9 +15,11 @@
 
         public double GesamtCo2 { get; private set; }
 
-        public double GesamtZuwenigEnegie { get; private set; }
+        public double GesamtZuwenigEnergie { get; private set; }
 
         public double GesamtZuvielEnergie { get; private set; }
+
+        public double EnergieDiff { get; private set; }
 
         public void SetGraphMaxDaten(double wert)
         {
