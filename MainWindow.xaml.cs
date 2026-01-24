@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Security.AccessControl;
+using System.Windows;
 using System.Windows.Media;
 
 namespace Stromnetz
@@ -19,8 +20,16 @@ namespace Stromnetz
             while (!simulationsStatus.SimulationOver)
             {
                 await Task.Delay(100);
-                Zeichne();
-                simulationsStatus.Update();
+                if (simulationsStatus.ShowInfo)
+                {
+                    Info.Visibility = Visibility.Visible;
+                    Balance_Info.Text = string.Join(Environment.NewLine, simulationsStatus.Infos);
+                }
+                else
+                {
+                    Zeichne();
+                    simulationsStatus.Update();
+                }
             }
 
             UpdateSimulationOverMenu();
@@ -190,6 +199,12 @@ namespace Stromnetz
 
             SetUiState(true);
             await SimulationsLoop();
+        }
+
+        private void Close_Info_Click(object sender, RoutedEventArgs e)
+        {
+            Info.Visibility = Visibility.Hidden;
+            simulationsStatus.ShowInfo = false;
         }
     }
 }

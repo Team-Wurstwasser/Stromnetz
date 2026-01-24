@@ -21,6 +21,10 @@
 
         public double EnergieDiff { get; private set; }
 
+        public bool ShowInfo = true;
+
+        public string[] Infos = [];
+
         public void SetGraphMaxDaten(double wert)
         {
             if (wert > MAX_WERT){wert = MAX_WERT;}
