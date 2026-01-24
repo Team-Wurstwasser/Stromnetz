@@ -72,13 +72,13 @@
         <Grid x:Name="Info" Background="#CC000000" Visibility="Hidden">
             <Viewbox Margin="200,100">
                 <Border Background="#FF2D2D2D" CornerRadius="15" BorderBrush="LightGray" BorderThickness="2" Width="800" Height="500">
-
                     <Grid Margin="30">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
+                        
                         <TextBlock Grid.Row="0" Text="Neuer Monat" Foreground="White" FontSize="40" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
                         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                             <TextBlock x:Name="Balance_Info" Foreground="LightGray" FontSize="22" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
