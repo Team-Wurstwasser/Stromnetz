@@ -22,7 +22,7 @@
                 </Grid.ColumnDefinitions>
                 
                 <Grid Grid.Column="0">
-                    <Image Source="/Assets/Gesamt2.png" HorizontalAlignment="Left" x:Name="Hintergrundbild"/>
+                    <Image Source="/Assets/Gesamt.png" HorizontalAlignment="Left" x:Name="Hintergrundbild"/>
                     <Viewbox HorizontalAlignment="Left">
                         <Canvas Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" Height="{Binding ElementName=Hintergrundbild, Path=Source.Height}">
                             <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
