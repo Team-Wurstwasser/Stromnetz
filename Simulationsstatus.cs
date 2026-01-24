@@ -30,10 +30,14 @@ namespace Stromnetz
         private readonly Umweltfreundlich solar = new();
         private readonly Umweltfreundlich wasser = new();
 
+        public bool ShowInfo = true;
+
+        public string[] Infos = [];
+
         public void SetGraphMaxDaten(double wert)
         {
-            if (wert > MAX_WERT){wert = MAX_WERT;}
-            if (wert < 0){wert = 0;}
+            if (wert > MAX_WERT) { wert = MAX_WERT; }
+            if (wert < 0) { wert = 0; }
             GraphMaxDaten.Add(wert);
         }
 
