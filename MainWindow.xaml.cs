@@ -50,7 +50,7 @@ namespace Stromnetz
             double schrittweite = Graphfeld.ActualWidth / maxSchritte;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
-            const double MAX_WERT = Simulationsstatus.MAX_WERT;
+            const double MAX_WERT = Simulationsstatus.MaxWert;
             double startY = margin + nutzbareHöhe;
 
             if (simulationsStatus.GraphMaxDaten.Count == 0)
@@ -85,7 +85,7 @@ namespace Stromnetz
             double schrittweite = Graphfeld.ActualWidth / maxSchritte;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
-            const double MAX_WERT = Simulationsstatus.MAX_WERT;
+            const double MAX_WERT = Simulationsstatus.MaxWert;
             double bodenY = Graphfeld.ActualHeight;
             double startY = margin + nutzbareHöhe;
 

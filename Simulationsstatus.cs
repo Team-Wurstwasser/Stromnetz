@@ -1,10 +1,8 @@
-﻿using Stromnetz.Kraftwerke;
-
-namespace Stromnetz
+﻿namespace Stromnetz
 {
     internal class Simulationsstatus
     {
-        public const int MAX_WERT = 100;
+        public const int MaxWert = 100;
 
         public bool SimulationOver { get; private set; }
 
@@ -23,27 +21,20 @@ namespace Stromnetz
 
         public double EnergieDiff { get; private set; }
 
-        private readonly Umweltschädlich kohle = new();
-        private readonly Umweltschädlich gas = new();
-        private readonly Umweltfreundlich atom = new();
-        private readonly Umweltfreundlich wind = new();
-        private readonly Umweltfreundlich solar = new();
-        private readonly Umweltfreundlich wasser = new();
-
         public bool ShowInfo = true;
 
         public string[] Infos = [];
 
         public void SetGraphMaxDaten(double wert)
         {
-            if (wert > MAX_WERT) { wert = MAX_WERT; }
+            if (wert > MaxWert) { wert = MaxWert; }
             if (wert < 0) { wert = 0; }
             GraphMaxDaten.Add(wert);
         }
 
         public void SetGraphDaten(double wert)
         {
-            if (wert > MAX_WERT) { wert = MAX_WERT; }
+            if (wert > MaxWert) { wert = MaxWert; }
             if (wert < 0) { wert = 0; }
             GraphDaten.Add(wert);
         }
