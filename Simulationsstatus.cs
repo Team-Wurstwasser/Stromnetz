@@ -23,6 +23,7 @@ namespace Stromnetz
 
         private Stopwatch stopwatch = new Stopwatch();
         private double letzteUpdateZeit = 0;
+        private double letzteBedarfrechnungZeit = 0;
         private double letzteGraphZeit = 0;
 
         private Random random = new Random();
@@ -63,7 +64,7 @@ namespace Stromnetz
         {
             stopwatch.Restart();
             letzteUpdateZeit = 0;
-            letzteGraphZeit = 0;
+            letzteBedarfrechnungZeit = 0;
             SimulationOver = false;
         }
 
@@ -77,10 +78,10 @@ namespace Stromnetz
             letzteUpdateZeit = jetztEchtzeit;
 
             // bedarf
-            if (jetztEchtzeit - letzteGraphZeit >= SekProGraphpunkt)
+            if (jetztEchtzeit - letzteBedarfrechnungZeit >= SekProGraphpunkt)
             {
                 aktuellerBedarf = random.Next(700, 1301);
-                letzteGraphZeit = jetztEchtzeit;
+                letzteBedarfrechnungZeit = jetztEchtzeit;
             }
 
             // produktion berechnen
@@ -96,7 +97,47 @@ namespace Stromnetz
             // aktuelle werte anzeigen
             EnergieDiff = gesamtProduktion - aktuellerBedarf;
             CurrentCo2 = (prodKohle * kohle.Co2ProMWh) + (prodGas * gas.Co2ProMWh);
-            
+
+            // energie defizit überschuss
+            double zeitFaktorStunden = deltaS / 3600.0;
+            double momentaneEnergieMenge = EnergieDiff * zeitFaktorStunden;
+
+            if (momentaneEnergieMenge > 0)
+            {
+                if (GesamtZuwenigEnergie > 0)
+                {
+                    double abtrag = Math.Min(momentaneEnergieMenge, GesamtZuwenigEnergie);
+                    GesamtZuwenigEnergie -= abtrag;
+                    momentaneEnergieMenge -= abtrag;
+                }
+                GesamtZuvielEnergie += momentaneEnergieMenge;
+            }
+            else if (momentaneEnergieMenge < 0)
+            {
+                double mangelBetrag = Math.Abs(momentaneEnergieMenge);
+
+                if (GesamtZuvielEnergie > 0)
+                {
+                    double abtrag = Math.Min(mangelBetrag, GesamtZuvielEnergie);
+                    GesamtZuvielEnergie -= abtrag;
+                    mangelBetrag -= abtrag;
+                }
+                GesamtZuwenigEnergie += mangelBetrag;
+            }
+
+            if (jetztEchtzeit - letzteGraphZeit >= SekProGraphpunkt)
+            {
+                SetGraphDaten(CurrentCo2 / 10.0);
+                SetGraphMaxDaten(aktuellerBedarf / 20.0);
+
+                letzteGraphZeit = jetztEchtzeit;
+
+                if (GraphDaten.Count >= GraphPunkteMax)
+                {
+                    SimulationOver = true;
+                    stopwatch.Stop();
+                }
+            }
         }
     }
 }
