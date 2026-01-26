@@ -1,5 +1,6 @@
 ﻿using Stromnetz.Kraftwerke;
 using System.Diagnostics;
+using System.Threading;
 
 namespace Stromnetz
 {
@@ -121,7 +122,7 @@ namespace Stromnetz
 
         private void GeneriereMonatsBuff()
         {
-            string[] wetterOptionen = ["Sonnig", "Bewölkt", "Sturm", "Windstille", "Normal"];
+            string[] wetterOptionen = ["Sonnig", "Windstille", "Sturm", "Bewölkt", "Streik", "Sicherheitsüberprüfung", "Sahara-Staub", "Rekord-Schmelze", "Politische Krise", "Kühlwassermangel", "Eisansatz", "Algenblüte", "Panel-Reinigung", "Hackerangrif", "Pipeline - Leck", "Normal"];
             string aktuellesWetter = wetterOptionen[random.Next(wetterOptionen.Length)];
 
             foreach (var k in Kraftwerke)
