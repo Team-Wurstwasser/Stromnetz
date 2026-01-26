@@ -12,7 +12,7 @@
             }
             else if (Name == "Windpark")
             {
-                WetterEffekt = wetterTyp == "Sturm" ? 1.8 : (wetterTyp == "Windstille" ? 0.1 : 1.0);
+                WetterEffekt = wetterTyp == "Sturm" ? 1.8 : (wetterTyp == "Windstille" ? 0 : 1.0);
             }
         }
     }
