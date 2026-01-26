@@ -88,7 +88,7 @@ namespace Stromnetz
             EnergieDiff = gesamtProduktion - aktuellerBedarf;
             CurrentCo2 = Kraftwerke[0].BerechneCo2() + Kraftwerke[1].BerechneCo2();
 
-            // energie defizit überschuss
+            // energie defizit überschuss gesamt
             double zeitFaktorStunden = deltaS / 3600.0;
             double momentaneEnergieMenge = EnergieDiff * zeitFaktorStunden;
 
@@ -101,6 +101,10 @@ namespace Stromnetz
                 GesamtZuwenigEnergie += Math.Abs(EnergieDiff) * zeitFaktorStunden;
             }
 
+            // co2 gesamt
+            GesamtCo2 += CurrentCo2 * zeitFaktorStunden;
+
+            //graph
             if (jetztEchtzeit - letzteGraphZeit >= SekProGraphpunkt)
             {
                 SetGraphDaten(gesamtProduktion / 20.0);
