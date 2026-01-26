@@ -8,8 +8,9 @@ namespace Stromnetz
         private readonly Kraftwerk[] Kraftwerke = [new Umweltschädlich("Kohle", 600, 0.9), new Umweltschädlich("Gas", 300, 0.4), new Umweltfreundlich("Atom", 800), new Umweltfreundlich("Wind", 400), new Umweltfreundlich("Solar", 200), new Umweltfreundlich("Wasser", 150)];
 
         public const int MaxWert = 100;
-        public const int GraphPunkteMax = 12;
+        public const int GraphPunkteMax = 120;
         private const double SekProGraphpunkt = 30;
+        private const double SekProMonat = SekProGraphpunkt * GraphPunkteMax;
         public bool SimulationOver { get; private set; }
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
@@ -68,9 +69,8 @@ namespace Stromnetz
             letzteUpdateZeit = jetztEchtzeit;
 
             //Werte berrechnen
-            if (jetztEchtzeit - letzteBedarfrechnungZeit >= SekProGraphpunkt)
+            if (jetztEchtzeit - letzteBedarfrechnungZeit >= SekProMonat)
             {
-                aktuellerBedarf = random.Next(700, 1301) + random.NextDouble(); ;
                 GeneriereMonatsBuff();
                 letzteBedarfrechnungZeit = jetztEchtzeit;
             }
@@ -106,15 +106,13 @@ namespace Stromnetz
             if (jetztEchtzeit - letzteGraphZeit >= SekProGraphpunkt)
             {
                 SetGraphDaten(gesamtProduktion / 20.0);
-                SetGraphMaxDaten(aktuellerBedarf / 20.0);
+
+                if (GraphDaten.Count - 1 < GraphMaxDaten.Count)
+                {
+                    aktuellerBedarf = GraphMaxDaten[GraphDaten.Count - 1];
+                }
 
                 letzteGraphZeit = jetztEchtzeit;
-
-                if (GraphDaten.Count >= GraphPunkteMax)
-                {
-                    SimulationOver = true;
-                    stopwatch.Stop();
-                }
             }
         }
 
@@ -134,7 +132,20 @@ namespace Stromnetz
                 GetWetterBeschreibung(aktuellesWetter)
             ];
 
-            ShowInfo = true;
+            for (int i = 1; i <= 10; i++)
+            {
+                SetGraphMaxDaten( random.Next(700, 1301) + random.NextDouble() / 20.0);
+            }
+
+            if (GraphMaxDaten.Count >= GraphPunkteMax)
+            {
+                SimulationOver = true;
+                stopwatch.Stop();
+            }
+            else
+            {
+                ShowInfo = true;
+            }
         }
 
         private static string GetWetterBeschreibung(string wetter) => wetter switch
