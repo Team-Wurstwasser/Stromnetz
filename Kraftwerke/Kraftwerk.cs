@@ -1,14 +1,25 @@
 ﻿namespace Stromnetz.Kraftwerke
 {
-    internal abstract class Kraftwerk
+    internal abstract class Kraftwerk(string name, int maxProduktion)
     {
-            public string Name { get; set; }
-            public double MaxLeistung { get; set; }
+        protected double AktuelleProduktion;
+        protected int MaxProduktion = maxProduktion;
+        public string Name { get; } = name;
 
-            public Kraftwerk(string name, double maxLeistung)
-            {
-                Name = name;
-                MaxLeistung = maxLeistung;
-            }
+        protected double WetterEffekt = 1.0;
+
+        public abstract double BerechneCo2();
+
+        public virtual void WendeWetterEffektAn(string wetterTyp)
+        {
+            WetterEffekt = 1.0;
+        }
+
+        public void SetProduktion(int sliderProzent)
+        {
+            AktuelleProduktion = (MaxProduktion * sliderProzent / 100.0) * WetterEffekt;
+        }
+
+        public double GetProduktion() => AktuelleProduktion;
     }
 }

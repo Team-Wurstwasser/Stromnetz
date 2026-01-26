@@ -1,20 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Stromnetz.Kraftwerke
+﻿namespace Stromnetz.Kraftwerke
 {
-    internal class Umweltschaedlich : Kraftwerk
+    internal class Umweltschädlich(string name, int max, double Co2ProMWh) : Kraftwerk(name, max)
     {
-        public double Co2ProMWh { get; set; } // Tonnen CO2 pro erzeugter Megawattstunde
-
-        public Umweltschaedlich(string name, double maxLeistung, double co2)
-            : base(name, maxLeistung)
-        {
-            Co2ProMWh = co2;
-        }
-
-        // Standard-Konstruktor für die Initialisierung in der Status-Klasse
-        public Umweltschaedlich() : base("Unbekannt", 0) { }
+        private readonly double Co2ProMWh = Co2ProMWh;
+        public override double BerechneCo2() => AktuelleProduktion * Co2ProMWh;
     }
 }
