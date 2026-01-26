@@ -91,27 +91,13 @@ namespace Stromnetz
             double zeitFaktorStunden = deltaS / 3600.0;
             double momentaneEnergieMenge = EnergieDiff * zeitFaktorStunden;
 
-            if (momentaneEnergieMenge > 0)
+            if (EnergieDiff > 0)
             {
-                if (GesamtZuwenigEnergie > 0)
-                {
-                    double abtrag = Math.Min(momentaneEnergieMenge, GesamtZuwenigEnergie);
-                    GesamtZuwenigEnergie -= abtrag;
-                    momentaneEnergieMenge -= abtrag;
-                }
-                GesamtZuvielEnergie += momentaneEnergieMenge;
+                GesamtZuvielEnergie += EnergieDiff * zeitFaktorStunden;
             }
-            else if (momentaneEnergieMenge < 0)
+            else if (EnergieDiff < 0)
             {
-                double mangelBetrag = Math.Abs(momentaneEnergieMenge);
-
-                if (GesamtZuvielEnergie > 0)
-                {
-                    double abtrag = Math.Min(mangelBetrag, GesamtZuvielEnergie);
-                    GesamtZuvielEnergie -= abtrag;
-                    mangelBetrag -= abtrag;
-                }
-                GesamtZuwenigEnergie += mangelBetrag;
+                GesamtZuwenigEnergie += Math.Abs(EnergieDiff) * zeitFaktorStunden;
             }
 
             if (jetztEchtzeit - letzteGraphZeit >= SekProGraphpunkt)
