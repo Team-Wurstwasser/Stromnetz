@@ -9,8 +9,8 @@ namespace Stromnetz
 
         public const int MaxWert = 100;
         public const int GraphPunkteMax = 120;
-        private const double SekProGraphpunkt = 30;
-        private const double SekProMonat = SekProGraphpunkt * GraphPunkteMax;
+        private const double SekProGraphpunkt = 5;
+        private const double SekProMonat = SekProGraphpunkt * GraphPunkteMax / 12;
         public bool SimulationOver { get; private set; }
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
@@ -29,12 +29,14 @@ namespace Stromnetz
         private double letzteGraphZeit = 0;
 
         private readonly Random random = new();
-        private double aktuellerBedarf = 1000.0;
+        private double aktuellerBedarf;
 
         public Simulationsstatus()
         {
             stopwatch = new();
             stopwatch.Start();
+            GeneriereMaxDaten();
+            aktuellerBedarf = GraphMaxDaten[0] * 20;
         }
 
         public void SetGraphMaxDaten(double wert)
@@ -109,7 +111,7 @@ namespace Stromnetz
 
                 if (GraphDaten.Count - 1 < GraphMaxDaten.Count)
                 {
-                    aktuellerBedarf = GraphMaxDaten[GraphDaten.Count - 1];
+                    aktuellerBedarf = GraphMaxDaten[GraphDaten.Count - 1] * 20;
                 }
 
                 letzteGraphZeit = jetztEchtzeit;
@@ -132,10 +134,7 @@ namespace Stromnetz
                 GetWetterBeschreibung(aktuellesWetter)
             ];
 
-            for (int i = 1; i <= 10; i++)
-            {
-                SetGraphMaxDaten( random.Next(700, 1301) + random.NextDouble() / 20.0);
-            }
+            GeneriereMaxDaten();
 
             if (GraphMaxDaten.Count >= GraphPunkteMax)
             {
@@ -145,6 +144,14 @@ namespace Stromnetz
             else
             {
                 ShowInfo = true;
+            }
+        }
+
+        private void GeneriereMaxDaten()
+        {
+            for (int i = 1; i <= 10; i++)
+            {
+                SetGraphMaxDaten(random.Next(700, 1301) + random.NextDouble() / 20.0);
             }
         }
 
