@@ -16,6 +16,15 @@
 
             switch (Name)
             {
+                case "Atom":
+                    WetterEffekt = wetterTyp switch
+                    {
+                        "Sicherheitsüberprüfung" => 0.0,
+                        "Kühlwassermangel" => 0.65,
+                        _ => 1.0
+                    };
+                    break;
+
                 case "Solar":
                     WetterEffekt = wetterTyp switch
                     {
