@@ -116,7 +116,7 @@ namespace Stromnetz
 
             if (jetztEchtzeit - letzteGraphZeit >= SekProGraphpunkt)
             {
-                SetGraphDaten(CurrentCo2 / 10.0);
+                SetGraphDaten(gesamtProduktion / 20.0);
                 SetGraphMaxDaten(aktuellerBedarf / 20.0);
 
                 letzteGraphZeit = jetztEchtzeit;
