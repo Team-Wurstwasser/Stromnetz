@@ -150,10 +150,21 @@ namespace Stromnetz
 
         private static string GetWetterBeschreibung(string wetter) => wetter switch
         {
-            "Sonnig" => "Die Solarpanels laufen auf Hochtouren! (+50%)",
+            "Sonnig" => "Die Solarpanels laufen auf Hochtouren! (150%)",
             "Windstille" => "Die Windräder stehen still. Ein schwerer Tag für das Netz.",
             "Sturm" => "Viel Windenergie, aber pass auf die Überlastung auf!",
             "Bewölkt" => "Wenig Ertrag aus Photovoltaik.",
+            "Streik" => "Streik im Kohlebergbau! Die Kohlezufuhr bricht ein. (30%)",
+            "Sicherheitsüberprüfung" => "Riss im Reaktor gefunden! Atomkraftwerk wurde sofort abgeschaltet. (0%)",
+            "Sahara-Staub" => "Sahara-Staub hüllt das Land ein. Die Solarpanels sind völlig verschmutzt. (10%)",
+            "Rekord-Schmelze" => "Rekord-Schmelze! Die Stauseen laufen über, maximale Energie aus Wasserkraft. (200%)",
+            "Politische Krise" => "Gas-Importe gestoppt! Die Reserven müssen streng rationiert werden. (25%)",
+            "Kühlwassermangel" => "Hitzewelle: Flüsse zu warm. Thermische Kraftwerke müssen drosseln. (65%)",
+            "Eisansatz" => "Eisansatz an Rotorblättern! Windräder müssen aus Sicherheitsgründen fast stoppen. (20%)",
+            "Algenblüte" => "Massive Algenblüte! Die Einlassgitter der Wasserkraftwerke sind verstopft. (65%)",
+            "Panel-Reinigung" => "Frühlingsputz! Die Solarpanels wurden professionell gereinigt. (130%)",
+            "Hackerangriff" => "Großteilige Hackerangriffe auf das Stromnetz! Kraftwerke laufen im Notbetrieb. (35%)",
+            "Pipeline-Leck" => "Technischer Defekt: Gas-Pipeline-Leck! Die Kapazität ist halbiert. (50%)",
             _ => "Ein ganz normaler Monat ohne besondere Vorkommnisse."
         };
     }
