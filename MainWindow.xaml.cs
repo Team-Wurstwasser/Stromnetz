@@ -141,7 +141,7 @@ namespace Stromnetz
         void UpdateSeitenLeiste()
         {
             CurrentCo2.Text = $"{simulationsStatus.CurrentCo2:F2} kg";
-            GesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} kg";
+            GesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} t";
             GesamtZuwenig.Text = $"{simulationsStatus.GesamtZuwenigEnergie:F2} MWh";
             GesamtZuviel.Text = $"{simulationsStatus.GesamtZuvielEnergie:F2} MWh";
 
@@ -161,7 +161,7 @@ namespace Stromnetz
 
         void UpdateSimulationOverMenu()
         {
-            OverGesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} kg";
+            OverGesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} t";
             OverGesamtZuwenig.Text = $"{simulationsStatus.GesamtZuwenigEnergie:F2} MWh";
             OverGesamtZuviel.Text = $"{simulationsStatus.GesamtZuvielEnergie:F2} MWh";
         }
