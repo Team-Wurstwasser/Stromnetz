@@ -160,9 +160,9 @@ namespace Stromnetz
         private static string GetWetterBeschreibung(string wetter) => wetter switch
         {
             "Sonnig" => "Die Solarpanels laufen auf Hochtouren! (150%)",
-            "Windstille" => "Die Windräder stehen still. Ein schwerer Tag für das Netz.",
-            "Sturm" => "Viel Windenergie, aber pass auf die Überlastung auf!",
-            "Bewölkt" => "Wenig Ertrag aus Photovoltaik.",
+            "Windstille" => "Die Windräder stehen still. Ein schwerer Tag für das Netz. (0%)",
+            "Sturm" => "Viel Windenergie, Sehr Viel! (180%)",
+            "Bewölkt" => "Wenig Ertrag aus Photovoltaik. (40%)",
             "Streik" => "Streik im Kohlebergbau! Die Kohlezufuhr bricht ein. (30%)",
             "Sicherheitsüberprüfung" => "Riss im Reaktor gefunden! Atomkraftwerk wurde sofort abgeschaltet. (0%)",
             "Sahara-Staub" => "Sahara-Staub hüllt das Land ein. Die Solarpanels sind völlig verschmutzt. (10%)",

@@ -6,13 +6,45 @@
 
         public override void WendeWetterEffektAn(string wetterTyp)
         {
-            if (Name == "Solar")
+            WetterEffekt = 1.0;
+
+            if (wetterTyp == "Hackerangriff")
             {
-                WetterEffekt = wetterTyp == "Sonnig" ? 1.5 : (wetterTyp == "Bewölkt" ? 0.4 : 1.0);
+                WetterEffekt = 0.45;
+                return;
             }
-            else if (Name == "Wind")
+
+            switch (Name)
             {
-                WetterEffekt = wetterTyp == "Sturm" ? 1.8 : (wetterTyp == "Windstille" ? 0 : 1.0);
+                case "Solar":
+                    WetterEffekt = wetterTyp switch
+                    {
+                        "Sonnig" => 1.5,
+                        "Bewölkt" => 0.4,
+                        "Sahara-Staub" => 0.1,
+                        "Panel-Reinigung" => 1.3,
+                        _ => 1.0
+                    };
+                    break;
+
+                case "Wind":
+                    WetterEffekt = wetterTyp switch
+                    {
+                        "Sturm" => 1.8,
+                        "Windstille" => 0.0,
+                        "Eisansatz" => 0.2,
+                        _ => 1.0
+                    };
+                    break;
+
+                case "Wasser":
+                    WetterEffekt = wetterTyp switch
+                    {
+                        "Rekord-Schmelze" => 2.0,
+                        "Algenblüte" => 0.75,
+                        _ => 1.0
+                    };
+                    break;
             }
         }
     }
