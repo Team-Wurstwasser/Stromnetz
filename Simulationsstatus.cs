@@ -9,10 +9,9 @@ namespace Stromnetz
         private readonly Kraftwerk[] Kraftwerke = [new Umweltschädlich("Kohle", 600, 0.9), new Umweltschädlich("Gas", 300, 0.4), new Umweltfreundlich("Atom", 800), new Umweltfreundlich("Wind", 400), new Umweltfreundlich("Solar", 200), new Umweltfreundlich("Wasser", 150)];
 
         public const int MaxWert = 100;
-        const int Teiler = 13;
+        const int Teiler = 16;
         public const int GraphPunkteMax = 120;
-        private const double SekProGraphpunkt = 5;
-        private const double SekProMonat = SekProGraphpunkt * GraphPunkteMax / 12;
+        const double SekProGraphpunkt = 5;
         public bool SimulationOver { get; private set; }
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
@@ -25,14 +24,14 @@ namespace Stromnetz
         public bool ShowInfo;
         public string[] Infos = [];
 
-        private readonly Stopwatch stopwatch;
-        private double letzteUpdateZeit = 0;
-        private double letzteGraphZeit = 0;
+        readonly Stopwatch stopwatch;
+        double letzteUpdateZeit = 0;
+        double letzteGraphZeit = 0;
 
-        private readonly Random random = new();
-        private double aktuellerBedarf;
+        readonly Random random = new();
+        double aktuellerBedarf;
 
-        private int Monat = 1;
+        int Monat = 1;
 
         public Simulationsstatus()
         {
@@ -42,14 +41,14 @@ namespace Stromnetz
             aktuellerBedarf = GraphMaxDaten[0] * Teiler;
         }
 
-        public void SetGraphMaxDaten(double wert)
+        void SetGraphMaxDaten(double wert)
         {
             if (wert > MaxWert) { wert = MaxWert; }
             if (wert < 0) { wert = 0; }
             GraphMaxDaten.Add(wert);
         }
 
-        public void SetGraphDaten(double wert)
+        void SetGraphDaten(double wert)
         {
             if (wert > MaxWert) { wert = MaxWert; }
             if (wert < 0) { wert = 0; }
@@ -121,7 +120,7 @@ namespace Stromnetz
             }
         }
 
-        private void GeneriereMonatsBuff()
+        void GeneriereMonatsBuff()
         {
             string[] wetterOptionen = ["Sonnig", "Windstille", "Sturm", "Bewölkt", "Streik", "Sicherheitsüberprüfung", "Sahara-Staub", "Rekord-Schmelze", "Politische Krise", "Kühlwassermangel", "Eisansatz", "Algenblüte", "Panel-Reinigung", "Hackerangrif", "Pipeline - Leck", "Normal"];
             string aktuellesWetter = wetterOptionen[random.Next(wetterOptionen.Length)];
@@ -150,7 +149,7 @@ namespace Stromnetz
             }
         }
 
-        private void GeneriereMaxDaten()
+        void GeneriereMaxDaten()
         {
             for (int i = 1; i <= 10; i++)
             {
@@ -158,7 +157,7 @@ namespace Stromnetz
             }
         }
 
-        private static string GetWetterBeschreibung(string wetter) => wetter switch
+        static string GetWetterBeschreibung(string wetter) => wetter switch
         {
             "Sonnig" => "Die Solarpanels laufen auf Hochtouren! (150%)",
             "Windstille" => "Die Windräder stehen still. Ein schwerer Tag für das Netz. (0%)",
