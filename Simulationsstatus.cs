@@ -32,7 +32,7 @@ namespace Stromnetz
         private readonly Random random = new();
         private double aktuellerBedarf;
 
-        private int Monat;
+        private int Monat = 1;
 
         public Simulationsstatus()
         {
