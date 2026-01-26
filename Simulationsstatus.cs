@@ -53,27 +53,27 @@ namespace Stromnetz
 
         public void SetKraftwerkPercentage(int atom, int wind, int gas, int kohle, int solar, int wasser)
         {
-            kraftwerkPercentage[0] = atom;
-            kraftwerkPercentage[1] = wind;
-            kraftwerkPercentage[2] = gas;
-            kraftwerkPercentage[3] = kohle;
+            kraftwerkPercentage[0] = kohle;
+            kraftwerkPercentage[1] = gas;
+            kraftwerkPercentage[2] = atom;
+            kraftwerkPercentage[3] = wind;
             kraftwerkPercentage[4] = solar;
             kraftwerkPercentage[5] = wasser;
         }
 
         public void Update()
         {
+            double gesamtProduktion = 0;
             double jetztEchtzeit = stopwatch.Elapsed.TotalSeconds;
             double deltaS = jetztEchtzeit - letzteUpdateZeit;
             letzteUpdateZeit = jetztEchtzeit;
 
-            // bedarf
+            //Werte berrechnen
             if (jetztEchtzeit - letzteBedarfrechnungZeit >= SekProGraphpunkt)
             {
                 aktuellerBedarf = random.Next(700, 1301);
                 letzteBedarfrechnungZeit = jetztEchtzeit;
             }
-            double gesamtProduktion = 0;
             int index = 0;
             foreach (var k in Kraftwerke)
             {
