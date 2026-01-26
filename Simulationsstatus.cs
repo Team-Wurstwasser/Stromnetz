@@ -9,7 +9,7 @@ namespace Stromnetz
         private readonly Kraftwerk[] Kraftwerke = [new Umweltschädlich("Kohle", 600, 0.9), new Umweltschädlich("Gas", 300, 0.4), new Umweltfreundlich("Atom", 800), new Umweltfreundlich("Wind", 400), new Umweltfreundlich("Solar", 200), new Umweltfreundlich("Wasser", 150)];
 
         public const int MaxWert = 100;
-        const int Teiler = 16;
+        const int Teiler = 20;
         public const int GraphPunkteMax = 120;
         const double SekProGraphpunkt = 5;
         public bool SimulationOver { get; private set; }
