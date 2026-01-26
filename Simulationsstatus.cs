@@ -74,6 +74,7 @@ namespace Stromnetz
                 aktuellerBedarf = random.Next(700, 1301);
                 letzteBedarfrechnungZeit = jetztEchtzeit;
             }
+
             int index = 0;
             foreach (var k in Kraftwerke)
             {
@@ -143,6 +144,8 @@ namespace Stromnetz
                 $"{aktuellesWetter.ToUpper()}",
                 GetWetterBeschreibung(aktuellesWetter)
             ];
+
+            ShowInfo = true;
         }
 
         private static string GetWetterBeschreibung(string wetter) => wetter switch
