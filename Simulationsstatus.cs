@@ -27,7 +27,6 @@ namespace Stromnetz
 
         private readonly Stopwatch stopwatch;
         private double letzteUpdateZeit = 0;
-        private double letzteBedarfrechnungZeit = 0;
         private double letzteGraphZeit = 0;
 
         private readonly Random random = new();
@@ -72,13 +71,13 @@ namespace Stromnetz
             double deltaS = jetztEchtzeit - letzteUpdateZeit;
             letzteUpdateZeit = jetztEchtzeit;
 
-            //Werte berrechnen
-            if (jetztEchtzeit - letzteBedarfrechnungZeit >= SekProMonat)
+            if (GraphDaten.Count > 0 && GraphDaten.Count % 10 == 0)
             {
                 GeneriereMonatsBuff();
-                letzteBedarfrechnungZeit = jetztEchtzeit;
             }
 
+
+            //Werte berrechnen
             int index = 0;
             foreach (var k in Kraftwerke)
             {
