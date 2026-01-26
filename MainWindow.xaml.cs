@@ -65,7 +65,7 @@ namespace Stromnetz
                 StartPoint = new Point(0, startY)
             };
 
-            for (int i = 0; i < Math.Min(simulationsStatus.GraphDaten.Count, maxSchritte); i++)
+            for (int i = 0; i < Math.Min(simulationsStatus.GraphMaxDaten.Count, maxSchritte); i++)
             {
                 double x = (i + 1) * schrittweite;
                 double y = margin + nutzbareHöhe * (1 - simulationsStatus.GraphMaxDaten[i] / MAX_WERT);

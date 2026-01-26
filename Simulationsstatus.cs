@@ -8,9 +8,10 @@ namespace Stromnetz
         private readonly Kraftwerk[] Kraftwerke = [new Umweltschädlich("Kohle", 600, 0.9), new Umweltschädlich("Gas", 300, 0.4), new Umweltfreundlich("Atom", 800), new Umweltfreundlich("Wind", 400), new Umweltfreundlich("Solar", 200), new Umweltfreundlich("Wasser", 150)];
 
         public const int MaxWert = 100;
+        const int Teiler = 13;
         public const int GraphPunkteMax = 120;
-        private const double SekProGraphpunkt = 30;
-        private const double SekProMonat = SekProGraphpunkt * GraphPunkteMax;
+        private const double SekProGraphpunkt = 5;
+        private const double SekProMonat = SekProGraphpunkt * GraphPunkteMax / 12;
         public bool SimulationOver { get; private set; }
         public List<double> GraphMaxDaten { get; } = [];
         public List<double> GraphDaten { get; } = [];
@@ -29,12 +30,14 @@ namespace Stromnetz
         private double letzteGraphZeit = 0;
 
         private readonly Random random = new();
-        private double aktuellerBedarf = 1000.0;
+        private double aktuellerBedarf;
 
         public Simulationsstatus()
         {
             stopwatch = new();
             stopwatch.Start();
+            GeneriereMaxDaten();
+            aktuellerBedarf = GraphMaxDaten[0] * Teiler;
         }
 
         public void SetGraphMaxDaten(double wert)
@@ -105,11 +108,11 @@ namespace Stromnetz
             //graph
             if (jetztEchtzeit - letzteGraphZeit >= SekProGraphpunkt)
             {
-                SetGraphDaten(gesamtProduktion / 20.0);
+                SetGraphDaten(gesamtProduktion / Teiler);
 
                 if (GraphDaten.Count - 1 < GraphMaxDaten.Count)
                 {
-                    aktuellerBedarf = GraphMaxDaten[GraphDaten.Count - 1];
+                    aktuellerBedarf = GraphMaxDaten[GraphDaten.Count - 1] * Teiler;
                 }
 
                 letzteGraphZeit = jetztEchtzeit;
@@ -132,10 +135,7 @@ namespace Stromnetz
                 GetWetterBeschreibung(aktuellesWetter)
             ];
 
-            for (int i = 1; i <= 10; i++)
-            {
-                SetGraphMaxDaten( random.Next(700, 1301) + random.NextDouble() / 20.0);
-            }
+            GeneriereMaxDaten();
 
             if (GraphMaxDaten.Count >= GraphPunkteMax)
             {
@@ -145,6 +145,14 @@ namespace Stromnetz
             else
             {
                 ShowInfo = true;
+            }
+        }
+
+        private void GeneriereMaxDaten()
+        {
+            for (int i = 1; i <= 10; i++)
+            {
+                SetGraphMaxDaten((random.Next(700, 1300) + random.NextDouble()) / Teiler);
             }
         }
 
