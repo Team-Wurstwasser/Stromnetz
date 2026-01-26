@@ -10,7 +10,7 @@
             {
                 WetterEffekt = wetterTyp == "Sonnig" ? 1.5 : (wetterTyp == "Bewölkt" ? 0.4 : 1.0);
             }
-            else if (Name == "Windpark")
+            else if (Name == "Wind")
             {
                 WetterEffekt = wetterTyp == "Sturm" ? 1.8 : (wetterTyp == "Windstille" ? 0 : 1.0);
             }
