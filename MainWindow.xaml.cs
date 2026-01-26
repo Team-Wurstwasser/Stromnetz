@@ -1,19 +1,18 @@
-﻿using System.Security.AccessControl;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Media;
 
 namespace Stromnetz
 {
     public partial class MainWindow : Window
     {
-        private Simulationsstatus simulationsStatus = new();
+        Simulationsstatus simulationsStatus = new();
 
         public MainWindow()
         {
             InitializeComponent();
         }
 
-        private async Task SimulationsLoop()
+        async Task SimulationsLoop()
         {
             Zeichne();
 
@@ -36,21 +35,21 @@ namespace Stromnetz
             SetUiState(false);
         }
 
-        private void Zeichne()
+        void Zeichne()
         {
             ZeichneMaxGraph();
             ZeichneGraph();
             UpdateSeitenLeiste();
         }
 
-        private void ZeichneMaxGraph()
+        void ZeichneMaxGraph()
         {
             const int margin = 15;
-            const int maxSchritte = 100;
+            const int maxSchritte = Simulationsstatus.GraphPunkteMax;
             double schrittweite = Graphfeld.ActualWidth / maxSchritte;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
-            const double MAX_WERT = Simulationsstatus.MAX_WERT;
+            const double MAX_WERT = Simulationsstatus.MaxWert;
             double startY = margin + nutzbareHöhe;
 
             if (simulationsStatus.GraphMaxDaten.Count == 0)
@@ -65,7 +64,7 @@ namespace Stromnetz
                 StartPoint = new Point(0, startY)
             };
 
-            for (int i = 0; i < Math.Min(simulationsStatus.GraphDaten.Count, maxSchritte); i++)
+            for (int i = 0; i < Math.Min(simulationsStatus.GraphMaxDaten.Count, maxSchritte); i++)
             {
                 double x = (i + 1) * schrittweite;
                 double y = margin + nutzbareHöhe * (1 - simulationsStatus.GraphMaxDaten[i] / MAX_WERT);
@@ -78,14 +77,14 @@ namespace Stromnetz
             LinieMaxGraph.Data = graphLinie;
         }
 
-        private void ZeichneGraph()
+        void ZeichneGraph()
         {
             const int margin = 15;
-            const int maxSchritte = 100;
+            const int maxSchritte = Simulationsstatus.GraphPunkteMax;
             double schrittweite = Graphfeld.ActualWidth / maxSchritte;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
-            const double MAX_WERT = Simulationsstatus.MAX_WERT;
+            const double MAX_WERT = Simulationsstatus.MaxWert;
             double bodenY = Graphfeld.ActualHeight;
             double startY = margin + nutzbareHöhe;
 
@@ -139,10 +138,10 @@ namespace Stromnetz
             GraphPath.Data = graphPath;
         }
 
-        private void UpdateSeitenLeiste()
+        void UpdateSeitenLeiste()
         {
             CurrentCo2.Text = $"{simulationsStatus.CurrentCo2:F2} kg";
-            GesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} kg";
+            GesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} t";
             GesamtZuwenig.Text = $"{simulationsStatus.GesamtZuwenigEnergie:F2} MWh";
             GesamtZuviel.Text = $"{simulationsStatus.GesamtZuvielEnergie:F2} MWh";
 
@@ -160,14 +159,14 @@ namespace Stromnetz
             }
         }
 
-        private void UpdateSimulationOverMenu()
+        void UpdateSimulationOverMenu()
         {
-            OverGesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} kg";
+            OverGesamtCo2.Text = $"{simulationsStatus.GesamtCo2:F2} t";
             OverGesamtZuwenig.Text = $"{simulationsStatus.GesamtZuwenigEnergie:F2} MWh";
             OverGesamtZuviel.Text = $"{simulationsStatus.GesamtZuvielEnergie:F2} MWh";
         }
 
-        private void SetUiState(bool isSimulationRunning)
+        void SetUiState(bool isSimulationRunning)
         {
             SimulationOverMenu.Visibility = isSimulationRunning ? Visibility.Hidden : Visibility.Visible;
             Simulationsebene.Visibility = isSimulationRunning ? Visibility.Visible : Visibility.Hidden;
@@ -175,33 +174,28 @@ namespace Stromnetz
             SimulationStartMenu.Visibility = Visibility.Hidden;
         }
 
-        private void Slider_ValueChanged(object sender, RoutedEventArgs e)
+        void Slider_ValueChanged(object sender, RoutedEventArgs e)
         {
-            if (Atom == null || Wind == null || Gas == null || Kohle == null || Solar == null || Wasser == null)
-            { 
-                return; 
-            }
-            else 
-            {
-                simulationsStatus.SetKraftwerkPercentage((int)Atom.Value, (int)Wind.Value, (int)Gas.Value, (int)Kohle.Value, (int)Solar.Value, (int)Wasser.Value);
-            }
+            simulationsStatus.SetKraftwerkPercentage((int)Atom.Value, (int)Wind.Value, (int)Gas.Value, (int)Kohle.Value, (int)Solar.Value, (int)Wasser.Value);
         }
 
-        private async void Start_Click(object sender, RoutedEventArgs e)
+        async void Start_Click(object sender, RoutedEventArgs e)
         {
-            SetUiState(true);
-            await SimulationsLoop();
-        }
-
-        private async void StartAgain_Click(object sender, RoutedEventArgs e)
-        {
-            simulationsStatus = new Simulationsstatus();
+            simulationsStatus = new();
 
             SetUiState(true);
             await SimulationsLoop();
         }
 
-        private void Close_Info_Click(object sender, RoutedEventArgs e)
+        async void StartAgain_Click(object sender, RoutedEventArgs e)
+        {
+            simulationsStatus = new();
+
+            SetUiState(true);
+            await SimulationsLoop();
+        }
+
+        void Close_Info_Click(object sender, RoutedEventArgs e)
         {
             Info.Visibility = Visibility.Hidden;
             simulationsStatus.ShowInfo = false;
