@@ -46,7 +46,7 @@ namespace Stromnetz
         private void ZeichneMaxGraph()
         {
             const int margin = 15;
-            const int maxSchritte = 100;
+            const int maxSchritte = Simulationsstatus.GraphPunkteMax;
             double schrittweite = Graphfeld.ActualWidth / maxSchritte;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
@@ -81,7 +81,7 @@ namespace Stromnetz
         private void ZeichneGraph()
         {
             const int margin = 15;
-            const int maxSchritte = 100;
+            const int maxSchritte = Simulationsstatus.GraphPunkteMax;
             double schrittweite = Graphfeld.ActualWidth / maxSchritte;
 
             double nutzbareHöhe = Graphfeld.ActualHeight - 2 * margin;
