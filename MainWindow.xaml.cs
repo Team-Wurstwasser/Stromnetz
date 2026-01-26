@@ -1,5 +1,4 @@
-﻿using System.Security.AccessControl;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Media;
 
 namespace Stromnetz

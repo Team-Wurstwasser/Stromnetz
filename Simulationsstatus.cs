@@ -1,6 +1,5 @@
 ﻿using Stromnetz.Kraftwerke;
 using System.Diagnostics;
-using System.Threading;
 
 namespace Stromnetz
 {
