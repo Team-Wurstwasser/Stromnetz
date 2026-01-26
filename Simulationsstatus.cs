@@ -6,7 +6,7 @@ namespace Stromnetz
 {
     internal class Simulationsstatus
     {
-        private readonly Kraftwerk[] Kraftwerke = [new Umweltschädlich("Kohle", 600, 0.9), new Umweltschädlich("Gas", 300, 0.4), new Umweltfreundlich("Atom", 800), new Umweltfreundlich("Wind", 400), new Umweltfreundlich("Solar", 200), new Umweltfreundlich("Wasser", 150)];
+        private readonly Kraftwerk[] Kraftwerke = [new Umweltschädlich("Kohle", 500, 0.9), new Umweltschädlich("Gas", 400, 0.4), new Umweltfreundlich("Atom", 550), new Umweltfreundlich("Wind", 400), new Umweltfreundlich("Solar", 150), new Umweltfreundlich("Wasser", 200)];
 
         public const int MaxWert = 100;
         const int Teiler = 13;
