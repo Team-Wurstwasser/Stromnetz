@@ -8,8 +8,7 @@ namespace Stromnetz
         private readonly Kraftwerk[] Kraftwerke = [new Umweltschädlich("Kohle", 600, 0.9), new Umweltschädlich("Gas", 300, 0.4), new Umweltfreundlich("Atom", 800), new Umweltfreundlich("Wind", 400), new Umweltfreundlich("Solar", 200), new Umweltfreundlich("Wasser", 150)];
 
         public const int MaxWert = 100;
-        private const double SpieldauerSek = 300.0;
-        private const int GraphPunkteMax = 10;
+        public const int GraphPunkteMax = 12;
         private const double SekProGraphpunkt = 30;
         public bool SimulationOver { get; private set; }
         public List<double> GraphMaxDaten { get; } = [];
@@ -71,7 +70,7 @@ namespace Stromnetz
             //Werte berrechnen
             if (jetztEchtzeit - letzteBedarfrechnungZeit >= SekProGraphpunkt)
             {
-                aktuellerBedarf = random.Next(700, 1301);
+                aktuellerBedarf = random.Next(700, 1301) + random.NextDouble(); ;
                 GeneriereMonatsBuff();
                 letzteBedarfrechnungZeit = jetztEchtzeit;
             }
@@ -90,7 +89,6 @@ namespace Stromnetz
 
             // energie defizit überschuss
             double zeitFaktorStunden = deltaS / 3600.0;
-            double momentaneEnergieMenge = EnergieDiff * zeitFaktorStunden;
 
             if (EnergieDiff > 0)
             {
