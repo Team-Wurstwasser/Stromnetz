@@ -189,13 +189,15 @@ namespace Stromnetz
 
         private async void Start_Click(object sender, RoutedEventArgs e)
         {
+            simulationsStatus = new();
+
             SetUiState(true);
             await SimulationsLoop();
         }
 
         private async void StartAgain_Click(object sender, RoutedEventArgs e)
         {
-            simulationsStatus = new Simulationsstatus();
+            simulationsStatus = new();
 
             SetUiState(true);
             await SimulationsLoop();

@@ -23,13 +23,19 @@ namespace Stromnetz
         public bool ShowInfo;
         public string[] Infos = [];
 
-        private readonly Stopwatch stopwatch = new();
+        private readonly Stopwatch stopwatch;
         private double letzteUpdateZeit = 0;
         private double letzteBedarfrechnungZeit = 0;
         private double letzteGraphZeit = 0;
 
         private readonly Random random = new();
         private double aktuellerBedarf = 1000.0;
+
+        public Simulationsstatus()
+        {
+            stopwatch = new();
+            stopwatch.Start();
+        }
 
         public void SetGraphMaxDaten(double wert)
         {
@@ -55,18 +61,8 @@ namespace Stromnetz
             kraftwerkPercentage[5] = wasser;
         }
 
-        public void StartSimulation()
-        {
-            stopwatch.Restart();
-            letzteUpdateZeit = 0;
-            letzteBedarfrechnungZeit = 0;
-            SimulationOver = false;
-        }
-
         public void Update()
         {
-            if (letzteUpdateZeit == 0) StartSimulation();
-
             double jetztEchtzeit = stopwatch.Elapsed.TotalSeconds;
             double deltaS = jetztEchtzeit - letzteUpdateZeit;
             letzteUpdateZeit = jetztEchtzeit;
