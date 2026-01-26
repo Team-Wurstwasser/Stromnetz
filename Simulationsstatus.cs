@@ -72,6 +72,7 @@ namespace Stromnetz
             if (jetztEchtzeit - letzteBedarfrechnungZeit >= SekProGraphpunkt)
             {
                 aktuellerBedarf = random.Next(700, 1301);
+                GeneriereMonatsBuff();
                 letzteBedarfrechnungZeit = jetztEchtzeit;
             }
 
