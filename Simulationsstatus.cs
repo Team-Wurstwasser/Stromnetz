@@ -32,6 +32,8 @@ namespace Stromnetz
         private readonly Random random = new();
         private double aktuellerBedarf;
 
+        private int Monat;
+
         public Simulationsstatus()
         {
             stopwatch = new();
@@ -71,11 +73,11 @@ namespace Stromnetz
             double deltaS = jetztEchtzeit - letzteUpdateZeit;
             letzteUpdateZeit = jetztEchtzeit;
 
-            if (GraphDaten.Count > 0 && GraphDaten.Count % 10 == 0)
+            if (GraphDaten.Count > 0 && GraphDaten.Count % 10 == 0 && (GraphDaten.Count / 10) == Monat)
             {
                 GeneriereMonatsBuff();
+                Monat++;
             }
-
 
             //Werte berrechnen
             int index = 0;
