@@ -177,14 +177,7 @@ namespace Stromnetz
 
         private void Slider_ValueChanged(object sender, RoutedEventArgs e)
         {
-            if (Atom == null || Wind == null || Gas == null || Kohle == null || Solar == null || Wasser == null)
-            { 
-                return; 
-            }
-            else 
-            {
-                simulationsStatus.SetKraftwerkPercentage((int)Atom.Value, (int)Wind.Value, (int)Gas.Value, (int)Kohle.Value, (int)Solar.Value, (int)Wasser.Value);
-            }
+            simulationsStatus.SetKraftwerkPercentage((int)Atom.Value, (int)Wind.Value, (int)Gas.Value, (int)Kohle.Value, (int)Solar.Value, (int)Wasser.Value);
         }
 
         private async void Start_Click(object sender, RoutedEventArgs e)
