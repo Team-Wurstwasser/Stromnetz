@@ -8,7 +8,7 @@
 
         protected double WetterEffekt = 1.0;
 
-        public virtual double BerechneCo2() =>0;
+        public virtual double BerechneCo2() => 0;
 
         public abstract void WendeWetterEffektAn(string wetterTyp);
 
