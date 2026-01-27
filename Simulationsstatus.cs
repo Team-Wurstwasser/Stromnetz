@@ -71,7 +71,7 @@ namespace Stromnetz
             double deltaS = jetztEchtzeit - letzteUpdateZeit;
             letzteUpdateZeit = jetztEchtzeit;
 
-            if (GraphDaten.Count > 0 && GraphDaten.Count % 10 == 0 && (GraphDaten.Count / 10) == Monat)
+            if (GraphDaten.Count / 10 == Monat)
             {
                 GeneriereMonatsBuff();
                 Monat++;
