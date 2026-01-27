@@ -20,10 +20,10 @@
                     <ColumnDefinition Width="6*"/>
                     <ColumnDefinition Width="1*"/>
                 </Grid.ColumnDefinitions>
-
-                <Grid Grid.Column="0" Background="#CC1E1E1E">
-                    <Image Source="/Assets/Gesamt2.png" HorizontalAlignment="Right" x:Name="Hintergrundbild"/>
-                    <Viewbox HorizontalAlignment="Right">
+                
+                <Grid Grid.Column="0">
+                    <Image Source="/Assets/Gesamt.png" HorizontalAlignment="Left" x:Name="Hintergrundbild"/>
+                    <Viewbox HorizontalAlignment="Left">
                         <Canvas Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" Height="{Binding ElementName=Hintergrundbild, Path=Source.Height}">
                             <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
                             <Slider x:Name="Wind" Canvas.Left="600" Canvas.Top="252" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
@@ -69,6 +69,26 @@
             </Canvas>
         </Grid>
 
+        <Grid x:Name="Info" Background="#CC000000" Visibility="Hidden">
+            <Viewbox Margin="200,100">
+                <Border Background="#FF2D2D2D" CornerRadius="15" BorderBrush="LightGray" BorderThickness="2" Width="800" Height="500">
+                    <Grid Margin="30">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock Grid.Row="0" Text="Neuer Monat" Foreground="White" FontSize="40" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="Balance_Info" Foreground="LightGray" FontSize="22" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </ScrollViewer>
+                        <Button Grid.Row="2" Content="Verstanden" Width="200" Padding="10" Background="LightGreen" FontSize="20" Click="Close_Info_Click" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+                    </Grid>
+                </Border>
+            </Viewbox>
+        </Grid>
+
         <Grid x:Name="SimulationStartMenu" Background="#CC000000" Visibility="Visible">
             <Viewbox>
                 <StackPanel Margin="40">
@@ -87,7 +107,7 @@
                             <TextBlock Text="ÖKOLOGISCHER FUSSABDRUCK" Foreground="LightGray" FontSize="10" FontWeight="Bold"/>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock x:Name="OverGesamtCo2" Foreground="White" FontSize="22" FontWeight="SemiBold"/>
-                                <TextBlock Text=" kg CO2 - Gesamte Emissionen" Foreground="#88FFFFFF" FontSize="14" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                                <TextBlock Text=" - Gesamte Emissionen" Foreground="#88FFFFFF" FontSize="14" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
                             </StackPanel>
                         </StackPanel>
 
@@ -95,7 +115,7 @@
                             <TextBlock Text="VERSORGUNGSLÜCKE" Foreground="LightGray" FontSize="10" FontWeight="Bold"/>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock x:Name="OverGesamtZuwenig" Foreground="White" FontSize="22" FontWeight="SemiBold"/>
-                                <TextBlock Text=" kWh - Insgesamt zu wenig Energie" Foreground="#88FFFFFF" FontSize="14" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                                <TextBlock Text=" - Insgesamt zu wenig Energie" Foreground="#88FFFFFF" FontSize="14" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
                             </StackPanel>
                         </StackPanel>
 
@@ -103,11 +123,11 @@
                             <TextBlock Text="NETZÜBERLASTUNG" Foreground="LightGray" FontSize="10" FontWeight="Bold"/>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock x:Name="OverGesamtZuviel" Foreground="White" FontSize="22" FontWeight="SemiBold"/>
-                                <TextBlock Text=" kWh - Insgesamt zu viel Energie" Foreground="#88FFFFFF" FontSize="14" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                                <TextBlock Text=" - Insgesamt zu viel Energie" Foreground="#88FFFFFF" FontSize="14" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
-                    <Button Content="Start Again" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="StartAgain_Click"/>
+                    <Button Content="Start Again" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="Start_Click"/>
                 </StackPanel>
            </Viewbox>
         </Grid>
