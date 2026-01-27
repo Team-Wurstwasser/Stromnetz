@@ -5,7 +5,7 @@ namespace Stromnetz
 {
     internal class Simulationsstatus
     {
-        private readonly Kraftwerk[] Kraftwerke = [new Umweltschädlich("Kohle", 500, 0.9), new Umweltschädlich("Gas", 400, 0.4), new Umweltfreundlich("Atom", 550), new Umweltfreundlich("Wind", 400), new Umweltfreundlich("Solar", 150), new Umweltfreundlich("Wasser", 200)];
+        private readonly Kraftwerk[] Kraftwerke = [];
 
         public const int MaxWert = 100;
         const int Teiler = 27;
@@ -35,6 +35,7 @@ namespace Stromnetz
         public Simulationsstatus()
         {
             stopwatch.Start();
+            Kraftwerke = [new Umweltschädlich("Kohle", 500, 0.9), new Umweltschädlich("Gas", 400, 0.4), new Umweltfreundlich("Atom", 550), new Umweltfreundlich("Wind", 400), new Umweltfreundlich("Solar", 150), new Umweltfreundlich("Wasser", 200)];
             GeneriereMaxDaten();
             aktuellerBedarf = GraphMaxDaten[0] * Teiler;
         }
