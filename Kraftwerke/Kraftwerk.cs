@@ -8,12 +8,9 @@
 
         protected double WetterEffekt = 1.0;
 
-        public abstract double BerechneCo2();
+        public virtual double BerechneCo2() =>0;
 
-        public virtual void WendeWetterEffektAn(string wetterTyp)
-        {
-            WetterEffekt = 1.0;
-        }
+        public abstract void WendeWetterEffektAn(string wetterTyp);
 
         public void SetProduktion(int sliderProzent)
         {
