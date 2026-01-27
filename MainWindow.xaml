@@ -21,9 +21,9 @@
                     <ColumnDefinition Width="1*"/>
                 </Grid.ColumnDefinitions>
                 
-                <Grid Grid.Column="0">
-                    <Image Source="/Assets/Gesamt.png" HorizontalAlignment="Left" x:Name="Hintergrundbild"/>
-                    <Viewbox HorizontalAlignment="Left">
+                <Grid Grid.Column="0" Background="#CC1E1E1E">
+                    <Image Source="/Assets/Gesamt.png" HorizontalAlignment="Right" x:Name="Hintergrundbild"/>
+                    <Viewbox HorizontalAlignment="Right">
                         <Canvas Width="{Binding ElementName=Hintergrundbild, Path=Source.Width}" Height="{Binding ElementName=Hintergrundbild, Path=Source.Height}">
                             <Slider x:Name="Atom" Canvas.Left="400" Canvas.Top="177" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
                             <Slider x:Name="Wind" Canvas.Left="600" Canvas.Top="252" Width="18" Height="150" Orientation="Vertical" Minimum="0" Maximum="100" ValueChanged="Slider_ValueChanged"/>
