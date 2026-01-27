@@ -4,8 +4,7 @@
     {
         protected double AktuelleProduktion;
         protected int MaxProduktion = maxProduktion;
-        public string Name { get; } = name;
-
+        protected string Name = name;
         protected double WetterEffekt = 1.0;
 
         public virtual double BerechneCo2() => 0;
