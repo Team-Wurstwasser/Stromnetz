@@ -19,6 +19,7 @@ namespace Stromnetz
             while (!simulationsStatus.SimulationOver)
             {
                 await Task.Delay(100);
+                Zeichne();
                 if (simulationsStatus.ShowInfo)
                 {
                     Info.Visibility = Visibility.Visible;
@@ -26,7 +27,6 @@ namespace Stromnetz
                 }
                 else
                 {
-                    Zeichne();
                     simulationsStatus.Update();
                 }
             }
@@ -180,14 +180,6 @@ namespace Stromnetz
         }
 
         async void Start_Click(object sender, RoutedEventArgs e)
-        {
-            simulationsStatus = new();
-
-            SetUiState(true);
-            await SimulationsLoop();
-        }
-
-        async void StartAgain_Click(object sender, RoutedEventArgs e)
         {
             simulationsStatus = new();
 
