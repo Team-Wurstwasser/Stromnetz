@@ -20,12 +20,12 @@ namespace Stromnetz
         public double GesamtZuwenigEnergie { get; private set; }
         public double GesamtZuvielEnergie { get; private set; }
         public double EnergieDiff { get; private set; }
-        public bool ShowInfo;
-        public string[] Infos = [];
+        public bool ShowInfo { get; set; }
+        public string[] Infos { get; private set; } = [];
 
-        readonly Stopwatch stopwatch;
-        double letzteUpdateZeit = 0;
-        double letzteGraphZeit = 0;
+        readonly Stopwatch stopwatch = new();
+        double letzteUpdateZeit;
+        double letzteGraphZeit;
 
         readonly Random random = new();
         double aktuellerBedarf;
@@ -34,7 +34,6 @@ namespace Stromnetz
 
         public Simulationsstatus()
         {
-            stopwatch = new();
             stopwatch.Start();
             GeneriereMaxDaten();
             aktuellerBedarf = GraphMaxDaten[0] * Teiler;
