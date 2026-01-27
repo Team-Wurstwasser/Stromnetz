@@ -2,8 +2,6 @@
 {
     internal class Umweltfreundlich(string name, int max) : Kraftwerk(name, max)
     {
-        public override double BerechneCo2() => 0;
-
         public override void WendeWetterEffektAn(string wetterTyp)
         {
             WetterEffekt = 1.0;

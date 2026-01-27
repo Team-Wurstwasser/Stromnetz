@@ -127,7 +127,7 @@
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
-                    <Button Content="Start Again" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="StartAgain_Click"/>
+                    <Button Content="Start Again" Background="LightGreen" Margin="0,20,0,0" Padding="5" Click="Start_Click"/>
                 </StackPanel>
            </Viewbox>
         </Grid>
